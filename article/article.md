@@ -12,11 +12,11 @@ If you only have five minutes, here is what to do this week. Every claim ties to
 2. **Pivot your fragment scraping to Gemini.** Gemini moved the other way. 84.1% of Gemini citation URLs now carry the fragment, up from 51.8%. Gemini is the new passage-level signal source.
 3. **Front-load your factual claims.** Across 9,968 matched Gemini citations, the mean position of a cited passage is at 37% of the page. Three quarters start in the top half.
 4. **Write passages that stand on their own.** The median passage Gemini cites is 43 words, and about seven in ten hold two or more full sentences. A short paragraph that answers one question fits that shape. Our guide to [clear, single-claim sentences](https://organikpi.com/blog/content-strategy/atomic-sentence-seo-ai-citations/) covers how to write one.
-5. **Optimize separately for AI Mode and Gemini.** They share only 4.66% of cited domains (Jaccard 0.0466). Same parent company, almost no source overlap.
+5. **Track AI Mode and Gemini separately.** For the same question, AI Mode also cited 48% of the sites and 39% of the pages Gemini cited. That is a lot in common, but a citation in one does not guarantee the other.
 6. **Do not chase a readability score.** Cited passages have [a median Flesch score of 43](https://organikpi.com/blog/content-strategy/bimodal-readability-ai-search/), which counts as difficult. Uncited passages on the same pages score almost the same, so the score is not a target.
 7. **For Perplexity and Copilot, double down on traditional ranking.** Perplexity has 50.3% domain overlap with the organic top-10. Copilot has the lowest mean rank when found (3.07).
 8. **For ChatGPT, you cannot win through Google rankings alone.** Only 4.2% of ChatGPT URL citations rank in the organic top-10. [Bing shows a similar pattern](https://organikpi.com/blog/geo-ai-search/chatgpt-citations-bing-overlap-study/), with 10.2% of cited URLs in its top 20. Brand mentions on high-authority sites matter more than backlinks here.
-9. **Treat [YouTube](https://organikpi.com/blog/distribution/youtube-reddit-wikipedia-ai-citation-dominance/) and Reddit as primary citation surfaces.** YouTube alone got 9,868 citations (69% of queries hit it at least once). Reddit got 6,595. If you are not creating video and community content, you are skipping the two largest citation pools.
+9. **Treat [YouTube](https://organikpi.com/blog/distribution/youtube-reddit-wikipedia-ai-citation-dominance/) and Reddit as primary citation surfaces.** YouTube alone got 9,952 citations (70% of queries hit it at least once). Reddit got 7,063. If you are not creating video and community content, you are skipping the two largest citation pools.
 10. **Do not treat a recent date as a requirement.** The median dated page Gemini cites is 298 days old, and 38% of its dated pages are from 2024 or earlier. We have no page dates for the other five platforms.
 11. **Track citations per platform, not in aggregate.** Grok returns 35.79 citations per query. Gemini returns 7.06. Aggregate stats hide the per-platform behavior you need to act on.
 
@@ -109,9 +109,9 @@ flowchart TD
 
 ### Data Collection
 
-All 5,000 queries were sent to each of the 6 platforms through Bright Data scrapers. Each scraper returned the answer text, the citation array, and the inline link positions in the answer.
+We collected answers from all 6 platforms through Bright Data scrapers: 5,000 from AI Mode, 4,780 from Gemini, and between 970 and 1,000 from each of ChatGPT, Copilot, Grok and Perplexity. Each scraper returned the answer text, the citation array, and the inline link positions in the answer.
 
-| Platform | Citations | Queries Answered | Mean per Query |
+| Platform | Citations | Queries With Citations | Mean per Query |
 |---|---|---|---|
 | AI Mode | 88,392 | 4,913 | 17.99 |
 | Grok | 30,676 | 857 | 35.79 |
@@ -120,7 +120,7 @@ All 5,000 queries were sent to each of the 6 platforms through Bright Data scrap
 | Perplexity | 8,562 | 970 | 8.83 |
 | ChatGPT | 3,529 | 183 | 19.28 |
 
-The big spread in "queries answered" is real. ChatGPT only returned cited responses for 183 of the 5,000 queries because it routes most simple factual questions through its own knowledge instead of grounded search. AI Mode returned cited responses for 4,913 queries (98.3%). Grok answered 857 queries but returned 35.79 citations per query, the highest in the set, so it still ends up at 20% of the total dataset by volume.
+ChatGPT returned citations in only 183 of its 1,000 answers. Gemini did so in 1,911 of 4,780. AI Mode returned them for 4,913 of 5,000 queries (98.3%). Grok returned them in 857 of 970 answers, at 35.79 citations per query, the highest in the set, so it still ends up at 20% of the total dataset by volume.
 
 ### Parsing Cited Passages
 
@@ -128,7 +128,7 @@ For Gemini citations, we decode the `#:~:text=` fragment. In most cases it holds
 
 To measure a passage, we find both markers in the text of the source page and count every word from the first to the last. That worked for 10,179 of the 11,346 fragments (89.7%). The rest had no saved page, a page whose text had changed, or a marker that did not match. About 3% come out longer than 100 words. Most of those are false matches, which is why we report medians.
 
-### Matching Passages to Source Pages
+### Matching Sentences to Source Pages
 
 For each Gemini fragment, we fetch the source page and locate the opening words of the cited passage by:
 
@@ -165,7 +165,7 @@ What is new here:
 
 1. **AI Mode dropping fragments**: 70.9% to 0% in two months.
 2. **One pipeline for six platforms**: 153,425 citations across 6 platforms on the same query set.
-3. **Per-platform behavior matrix**: queries answered, citations per query, fragment coverage, SERP overlap.
+3. **Per-platform behavior matrix**: queries with citations, citations per query, fragment coverage, SERP overlap.
 4. **Reproducible**: all code and queries are public.
 
 ---
@@ -256,74 +256,70 @@ We measured the full text of 10,179 passages. The median is **43 words**. The mi
 
 ### Finding 4: Top 15 Domains Concentrate Citations
 
-![Top domains](../reports/v2/04_top_domains.png)
+![Bar chart of the 15 most cited domains. YouTube has 9,952 citations, Reddit 7,063, and no other site passes 2,300.](../reports/v2/top-cited-domains-may-2026.png)
 
-The top 20 domains account for roughly 23% of all 153,425 citations. The long tail is enormous (41,370 unique domains in total). Top 15:
+The top 20 domains account for roughly 23% of all 153,425 citations. The long tail is enormous (about 39,000 unique domains in total). Top 15:
 
 | Rank | Domain | Citations | Queries | Platforms |
 |---|---|---|---|---|
-| 1 | youtube.com | 9,868 | 3,469 | 5 |
-| 2 | reddit.com | 6,595 | 2,248 | 5 |
+| 1 | youtube.com | 9,952 | 3,482 | 6 |
+| 2 | reddit.com | 7,063 | 2,325 | 6 |
 | 3 | pmc.ncbi.nlm.nih.gov | 2,273 | 741 | 6 |
 | 4 | medium.com | 2,269 | 876 | 5 |
 | 5 | linkedin.com | 2,267 | 988 | 5 |
 | 6 | facebook.com | 1,488 | 914 | 5 |
 | 7 | en.wikipedia.org | 1,483 | 895 | 6 |
-| 8 | instagram.com | 1,091 | 682 | 4 |
-| 9 | mayoclinic.org | 1,045 | 280 | 5 |
+| 8 | mayoclinic.org | 1,113 | 281 | 6 |
+| 9 | instagram.com | 1,091 | 682 | 4 |
 | 10 | investopedia.com | 795 | 386 | 5 |
 | 11 | my.clevelandclinic.org | 772 | 268 | 6 |
-| 12 | quora.com | 745 | 470 | 2 |
+| 12 | quora.com | 746 | 470 | 3 |
 | 13 | sciencedirect.com | 734 | 425 | 5 |
-| 14 | forbes.com | 618 | 344 | 5 |
-| 15 | healthline.com | 582 | 302 | 5 |
+| 14 | forbes.com | 665 | 354 | 6 |
+| 15 | healthline.com | 607 | 307 | 6 |
 
-**YouTube** is the single most-cited domain (9,868 citations, 69% of queries). **[Reddit](https://organikpi.com/blog/distribution/reddit-seo-ai-citations/)** is second (6,595, 45% of queries). Together they account for 10.7% of the entire dataset. The shape of this list is a story by itself: video and community content beat every individual editorial publisher by a wide margin.
+**YouTube** is the single most-cited domain (9,952 citations, 70% of queries). **[Reddit](https://organikpi.com/blog/distribution/reddit-seo-ai-citations/)** is second (7,063, 47% of queries). Together they account for 11.1% of the entire dataset. The shape of this list is a story by itself: video and community content beat every individual editorial publisher by a wide margin.
 
 PMC (PubMed Central), Wikipedia, Mayo Clinic, and Cleveland Clinic round out the medical/encyclopedia tier. Medium and LinkedIn show up because both index-friendly publishing platforms keep getting promoted by AI assistants. Facebook and Instagram appear because brand pages and product pages on those domains rank for product and how-to queries.
 
 **What this means for SEO:** If your strategy ignores YouTube and Reddit, you are skipping the two largest citation surfaces in the AI search world. [Topical authority](https://organikpi.com/blog/seo-strategy/topical-authority-vs-domain-authority-ai-search/) on a domain matters more than any single page. Get cited on PMC or Wikipedia and you ride that authority across queries.
 
-### Finding 5: AI Mode and Gemini Cite Almost Different Webs
+### Finding 5: AI Mode Also Cites Half of the Sites Gemini Cites
 
-![Platform overlap](../reports/v2/05_platform_overlap.png)
+![Bar chart of what Gemini cited that AI Mode cited too. 39% of the same pages and 48% of the same sites for the same question, and 59% of the same sites across all shared questions.](../reports/v2/gemini-ai-mode-shared-sites.png)
 
-AI Mode cites 29,795 unique domains. Gemini cites 5,143. The overlap between the two sets is **1,556 domains**. The Jaccard similarity is **0.0466**, which means they share 4.66% of their cited domains.
+AI Mode and Gemini both answered 1,887 of the same questions with citations. We compared what each one cited for each question.
 
-To put it plainly:
+- AI Mode also cited **48%** of the sites Gemini cited for that question, on average.
+- It cited **39%** of the same pages.
+- Across all 1,887 questions together, **59%** of the sites Gemini cited show up in AI Mode as well.
 
-- 5.2% of AI Mode's domains also appear in Gemini.
-- 30.3% of Gemini's domains also appear in AI Mode.
+The reverse share is lower, because AI Mode cites far more sources per question. Only 16% of the sites AI Mode cited for a question were also cited by Gemini.
 
-The shared 1,556 are the heavy-hitters: PubMed, Wikipedia, Mayo Clinic, Cleveland Clinic, government sources, top universities. The "must-cite" tier that any retrieval system independently surfaces.
-
-At the URL level, divergence is sharper. Both might cite healthline.com, but they pick different pages on the same domain.
-
-**What this means for SEO:** Visibility on AI Mode does not transfer to Gemini. Two Google products. Same parent. Different retrieval pipelines, different corpus snapshots, different ranker behavior. Optimize for both as if they were unrelated platforms.
+**What this means for SEO:** the two overlap enough that the same good page can win in both. Track them separately, because about half of what Gemini cites for a question does not appear in AI Mode.
 
 ### Finding 6: AI Citations Reach Far Beyond Organic Top-10
 
-![SERP alignment](../reports/v2/06_serp_alignment.png)
+![Bar chart of cited pages and sites found in the Google top 10 for the same query. Gemini 41.1% of pages and 50.3% of sites, Perplexity 39.4% and 50.3%, ChatGPT 4.2% and 21.1%.](../reports/v2/ai-citations-google-top-10.png)
 
 We collected the organic SERP for all 5,000 queries via Bright Data SERP API and matched cited URLs against the organic top-10 for the same query.
 
 | Platform | Cited URL in Top-10 | Cited Domain in Top-10 | Mean Rank When Found |
 |---|---|---|---|
-| **Gemini** | 41.14% | 21.39% | 4.06 |
+| **Gemini** | 41.14% | 50.32% | 4.06 |
 | **Perplexity** | 39.40% | 50.25% | 4.18 |
 | **Copilot** | 23.68% | 34.88% | **3.07** |
 | **AI Mode** | 22.49% | 39.54% | 4.43 |
 | **Grok** | 14.13% | 30.43% | 4.41 |
 | **ChatGPT** | 4.19% | 21.05% | 4.14 |
-| **Overall** | **23.05%** | **38.83%** | **4.27** |
+| **Overall** | **23.05%** | **38.57%** | **4.27** |
 
 A few things stand out.
 
 - **Gemini has the highest URL-level overlap** with the organic top-10 (41.14%). Gemini still pulls heavily from results that already rank.
-- **Perplexity has the highest domain-level overlap** (50.25%). Perplexity behaves most like a traditional search-based system at the domain level.
+- **Gemini and Perplexity tie on domain-level overlap** (50.3% each). Half of what they cite comes from sites that rank in the top 10 for the same query.
 - **Copilot has the lowest mean rank when found** (3.07). When Copilot cites a page that does rank organically, that page is in the top three 68% of the time.
 - **ChatGPT is the most independent of organic rankings**. Only 4.19% of ChatGPT URL citations rank in the organic top-10. 95.8% of its citations come from elsewhere.
-- **AI Mode dropped on URL overlap** since the March 2026 study (was 25.1%, now 22.5%) but its domain overlap held steady at ~40%. AI Mode is still pulling from authoritative domains, just from different pages on those domains.
 
 **What this means for SEO:**
 
@@ -387,16 +383,16 @@ But the long tail is still alive: 393 cited pages were published between 1998 an
 
 ### Finding 9: Each Platform Has Its Own Personality
 
-![Platform personality](../reports/v2/09_platform_personality.png)
+![Bubble chart of cited pages against cited sites in the Google top 10. Gemini and Perplexity sit highest, ChatGPT lowest, with AI Mode, Copilot and Grok between them.](../reports/v2/platforms-vs-google-top-10.png)
 
 Pulling all the per-platform metrics together gives you a quick map of who behaves how. The bubble chart above plots URL top-10 overlap (x-axis) against domain top-10 overlap (y-axis). Bubble size scales with total citation count.
 
 Quick reads:
 
-- **Perplexity**: lower-right (39.4% URL, 50.3% domain). Most like classical search. Reward: rank well organically.
-- **AI Mode**: middle-upper (22.5% URL, 39.5% domain). Big bubble (88K citations). Pulls from authoritative domains but specific pages diverge from rankings.
+- **Perplexity**: upper-right (39.4% URL, 50.3% domain). Most like classical search. Reward: rank well organically.
+- **AI Mode**: middle (22.5% URL, 39.5% domain). Big bubble (88K citations). Pulls from authoritative domains but specific pages diverge from rankings.
 - **Copilot**: middle (23.7% URL, 34.9% domain). Strongest preference for top-3 organic results when it pulls from rankings at all.
-- **Gemini**: upper-right corner on URL axis (41.1% URL, 21.4% domain). Pulls from URLs that rank but a narrower domain set.
+- **Gemini**: upper-right, next to Perplexity (41.1% URL, 50.3% domain). Pulls heavily from pages and sites that rank.
 - **Grok**: lower-middle (14.1% URL, 30.4% domain). Largest single-call output (35.79 citations per query) but loose alignment with rankings.
 - **ChatGPT**: bottom-left (4.2% URL, 21.0% domain). The most independent. Almost no overlap with organic search.
 
@@ -419,13 +415,12 @@ The averages hide huge per-platform differences. The same content strategy will 
 
 ### Gemini (n = 13,487 citations)
 
-**URL top-10 overlap: 41.1% | Domain top-10 overlap: 21.4% | Mean rank when found: 4.06 | Fragment coverage: 84.1%**
+**URL top-10 overlap: 41.1% | Domain top-10 overlap: 50.3% | Mean rank when found: 4.06 | Fragment coverage: 84.1%**
 
 Gemini is now the only platform that exposes which passage got pulled. That makes it the place to study cited passages. Plus its URL-level SERP overlap (41.1%) is the highest of the six platforms.
 
 - **Answer in one self-contained paragraph.** The median cited passage is 43 words, and three quarters start in the top half of the page.
 - **Rank well organically.** 41.1% of Gemini citations match URLs in the organic top-10. That is high enough that classical SEO directly drives Gemini visibility.
-- **Smaller domain pool to break into.** Gemini cited 5,143 unique domains, vs AI Mode's 29,795. Harder to crack but more stable once in.
 - **Keep important pages up to date.** 61.9% of the dated pages Gemini cited are from 2025 or 2026.
 - **Monitor your `#:~:text=` fragments here.** Gemini is the only one of the six platforms that still shows the cited passage.
 
@@ -433,7 +428,7 @@ Gemini is now the only platform that exposes which passage got pulled. That make
 
 **URL top-10 overlap: 39.4% | Domain top-10 overlap: 50.3% | Mean rank when found: 4.18 | Fragment coverage: 0%**
 
-[Perplexity](https://organikpi.com/blog/geo-ai-search/perplexity-citation-strategy/) has the highest domain-level overlap of any platform. It behaves most like a traditional search engine.
+[Perplexity](https://organikpi.com/blog/geo-ai-search/perplexity-citation-strategy/) ties with Gemini for the highest domain-level overlap. It behaves most like a traditional search engine.
 
 - **Rank organically.** This is the primary lever for Perplexity. 39.4% of the pages it cited ranked in the organic top 10 for the same query.
 - **Freshness matters.** Ahrefs has previously found Perplexity cites content ~250 days fresher than organic results.
@@ -469,11 +464,11 @@ Gemini is now the only platform that exposes which passage got pulled. That make
 - **Unlinked brand mentions.** Per Ahrefs, branded web mentions correlate far more with AI visibility than backlinks. ChatGPT is where this matters most.
 - **High-DR mentions.** Get referenced in Wikipedia or high-authority press for direct ChatGPT lift.
 - **Freshness.** ChatGPT cites content ~458 days newer than organic Google results per Ahrefs. Keep important pages updated.
-- **Sample caveat:** ChatGPT only returned cited responses for 183 of 5,000 queries. Use ChatGPT-specific stats as directional, not definitive.
+- **Sample caveat:** ChatGPT returned citations in only 183 of its 1,000 answers. Use ChatGPT-specific stats as directional, not definitive.
 
 ### Reading the Rank Distribution
 
-Across all platforms, the steep drop in citation frequency by organic rank shows the compounding advantage of top positions:
+This is how often a cited page held each organic position for the same query:
 
 | Organic rank | Times cited across all platforms |
 |---|---|
@@ -488,7 +483,7 @@ Across all platforms, the steep drop in citation frequency by organic rank shows
 | #9 | 1,732 |
 | #10 | 654 |
 
-Moving from rank #10 to rank #1 is roughly a **9.3x improvement** in citation probability across the platforms that integrate SERP data. The top three positions (16,023 citations) hold 45% of the top-10 total. Positions 4-10 share the other 19,337. The first page of Google still pulls a disproportionate share of AI citations, even on platforms that are mostly independent of rankings.
+The raw counts overstate the drop, because fewer than a third of the result pages had a tenth organic result. Per result, the gap is about two to one: at least one platform cited the page at **#1 for 73% of queries**, and the page at #10 for 37%.
 
 ---
 
@@ -575,7 +570,7 @@ The distinction that matters: you should not restructure your content specifical
 
 1. **AI Mode positional behavior post-fragment-removal.** Without fragments, we cannot directly measure where the cited passage sits on the page. Workaround: scrape the page, run a similarity search between the answer text and the page text, infer the position. That is the next study.
 2. **Domain authority and brand presence.** YouTube, Reddit, Wikipedia at the top of the citation list scream authority signals. Joining citations.csv with Ahrefs DR data would untangle "cited because well-written" from "cited because high DR."
-3. **Query-to-passage semantic similarity.** Position in the document is one signal. Semantic match to the query is another. Computing query-passage cosine similarity with embeddings is the natural next step.
+3. **Query-to-sentence semantic similarity.** Position in the document is one signal. Semantic match to the query is another. Computing query-sentence cosine similarity with embeddings is the natural next step.
 
 ### Implications for Content Strategy
 
@@ -585,7 +580,7 @@ The distinction that matters: you should not restructure your content specifical
 4. **Write self-contained paragraphs.** A few sentences that answer one question and make sense alone.
 5. **Write for the reader, not a readability score.** Use the plainest wording the topic allows.
 6. **Build domain-level authority.** YouTube and Reddit citations show that platform authority transfers across queries.
-7. **Treat AI Mode and Gemini as separate platforms.** They are.
+7. **Track AI Mode and Gemini separately.** About half of the sites Gemini cites for a question also appear in AI Mode. The rest do not.
 8. **For ChatGPT, invest in brand presence beyond your website.** Wikipedia, GitHub, big publications.
 9. **For Perplexity and Copilot, classical SEO is still the play.** Rank in the organic top-10.
 10. **For Grok, build topical breadth across your domain.** Cover many angles of every topic.

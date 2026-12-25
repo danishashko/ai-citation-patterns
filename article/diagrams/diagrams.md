@@ -93,18 +93,16 @@ graph TD
 
 ---
 
-## Diagram 4 — AI Mode vs Gemini Domain Overlap
+## Diagram 4 — What Gemini Cites That AI Mode Cites Too
 
-Jaccard similarity = **0.0466**.
+1,887 questions both platforms answered with citations.
 
 ```mermaid
 flowchart LR
-    AM["AI Mode<br/>29,795 unique domains"] -.shared.- G["Gemini<br/>5,143 unique domains"]
-    AM --- O["Overlap: 1,556 domains<br/>(4.66% Jaccard)"]
-    G --- O
-    style AM fill:#4285F4,color:#fff
-    style G fill:#0F9D58,color:#fff
-    style O fill:#FBBC05
+    G["What Gemini cited"] --> A["Same pages, same question<br/>39% also in AI Mode"]
+    G --> B["Same sites, same question<br/>48% also in AI Mode"]
+    G --> C["Same sites, any shared question<br/>59% also in AI Mode"]
+    style B fill:#4285F4,color:#fff
 ```
 
 ---

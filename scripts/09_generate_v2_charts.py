@@ -169,7 +169,7 @@ fig = go.Figure(go.Bar(
 ))
 fig.update_layout(**base_layout(
     "YouTube and Reddit dominate AI citations",
-    "Top 15 cited domains across 6 platforms. Red = social/UGC, green = medical/wiki, blue = editorial.",
+    "Top 15 cited domains across 6 platforms, May 2026. Red = YouTube and Reddit, green = medical and Wikipedia, blue = other.",
     height=620,
 ))
 fig = style_axes(fig, xtitle="Citations", ytitle="")
@@ -177,29 +177,25 @@ fig.update_xaxes(range=[0, 11500])
 save(fig, "04_top_domains")
 
 # ============================================================
-# Chart 5: AI Mode vs Gemini overlap (manual venn-style)
+# Chart 5: Sites Gemini cites that AI Mode cites too
 # ============================================================
-fig = go.Figure()
-# circles via shapes
-fig.add_shape(type="circle", x0=-0.85, y0=-0.55, x1=0.45, y1=0.75,
-              fillcolor="rgba(214,68,60,0.45)", line=dict(color=ACCENT, width=2))
-fig.add_shape(type="circle", x0=-0.05, y0=-0.55, x1=1.25, y1=0.75,
-              fillcolor="rgba(31,111,235,0.45)", line=dict(color=ACCENT_2, width=2))
-fig.add_annotation(x=-0.55, y=0.1, text="<b>AI Mode</b><br>29,795 unique<br>domains",
-                   showarrow=False, font=dict(size=14, color="white"))
-fig.add_annotation(x=0.95, y=0.1, text="<b>Gemini</b><br>5,143 unique<br>domains",
-                   showarrow=False, font=dict(size=14, color="white"))
-fig.add_annotation(x=0.20, y=0.1, text="<b>1,556</b><br>shared",
-                   showarrow=False, font=dict(size=14, color=INK))
-fig.add_annotation(x=0.20, y=-0.85, text="<b>Jaccard similarity = 0.0466</b> (4.66% overlap)",
-                   showarrow=False, font=dict(size=14, color=INK))
-fig.update_xaxes(range=[-1.4, 1.8], visible=False)
-fig.update_yaxes(range=[-1.1, 1.0], visible=False, scaleanchor="x", scaleratio=1)
-fig.update_layout(**base_layout(
-    "Two Google AI products cite almost entirely different sources",
-    "Overlap of unique domains cited by AI Mode and Gemini",
-    height=560,
+ov = ss["platform_overlap"]
+labels5 = ["Same pages,<br>same question", "Same sites,<br>same question", "Same sites,<br>any shared question"]
+vals5 = [ov["same_query_gemini_pages_also_in_ai_mode_pct"], ov["same_query_gemini_domains_also_in_ai_mode_pct"],
+         ov["gemini_domains_also_in_ai_mode_pct"]]
+fig = go.Figure(go.Bar(
+    y=labels5, x=vals5, orientation="h", width=0.55,
+    marker=dict(color=[NEUTRAL, ACCENT_2, NEUTRAL]),
+    text=[f"{v:.0f}%" for v in vals5], textposition="outside", textfont=dict(size=15, color=INK),
+    hovertemplate="%{y}: %{x:.1f}%<extra></extra>",
 ))
+fig.update_layout(**base_layout(
+    "AI Mode also cites about half of the sites Gemini cites",
+    f"Share of Gemini's cited sites and pages that AI Mode cited too, {ov['queries_both_answered']:,} questions both answered",
+    height=520,
+))
+fig = style_axes(fig, xtitle="", ytitle="")
+fig.update_xaxes(ticksuffix="%", range=[0, 75])
 save(fig, "05_platform_overlap")
 
 # ============================================================
@@ -207,7 +203,8 @@ save(fig, "05_platform_overlap")
 # ============================================================
 plats = ss["h7_citation_vs_organic_rank"]["by_platform"]
 plats_sorted = sorted(plats, key=lambda p: -p["url_in_top10_pct"])
-names = [p["platform"] for p in plats_sorted]
+NAMES = {"ai_mode": "AI Mode", "gemini": "Gemini", "chatgpt": "ChatGPT", "perplexity": "Perplexity", "copilot": "Copilot", "grok": "Grok"}
+names = [NAMES.get(p["platform"], p["platform"]) for p in plats_sorted]
 url_pct = [p["url_in_top10_pct"] for p in plats_sorted]
 dom_pct = [p["domain_in_top10_pct"] for p in plats_sorted]
 
@@ -282,19 +279,19 @@ save(fig, "08_freshness_year")
 # ============================================================
 # size proportional to citations
 import math
-sizes = [max(20, math.sqrt(p["n_citations"]) * 1.4) for p in plats_sorted]
+sizes = [max(14, math.sqrt(p["n_citations"]) * 0.22) for p in plats_sorted]
 fig = go.Figure(go.Scatter(
     x=url_pct, y=dom_pct, mode="markers+text",
     marker=dict(size=sizes, color=[ACCENT_2, ACCENT_3, NEUTRAL, ACCENT, ACCENT, NEUTRAL][:len(plats_sorted)],
                 line=dict(width=2, color="white"), opacity=0.85),
-    text=[p["platform"] for p in plats_sorted],
-    textposition="top center",
+    text=names,
+    textposition=["bottom center" if n == "Perplexity" else "top center" for n in names],
     textfont=dict(size=14, color=INK, family=FONT["family"]),
     hovertemplate="<b>%{text}</b><br>URL top10: %{x:.1f}%<br>Domain top10: %{y:.1f}%<extra></extra>",
 ))
 fig.update_layout(**base_layout(
-    "Each platform has its own SERP-alignment personality",
-    "Bubble size = total citations. X = URL match rate, Y = domain match rate vs Google's organic top-10.",
+    "Gemini and Perplexity stay closest to Google's top 10, ChatGPT the furthest",
+    "Bubble size = total citations. Share of cited pages and cited sites in Google's organic top 10 for the same query.",
     height=600,
 ))
 fig = style_axes(fig, xtitle="% of cited URLs in organic top-10",

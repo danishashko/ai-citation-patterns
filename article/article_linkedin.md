@@ -28,7 +28,7 @@ Gemini went the opposite way. Coverage jumped from 51.8% to 84.1%. If you want t
 
 | Platform | Citations | URL in top-10 | Domain in top-10 | Mean rank |
 |---|---|---|---|---|
-| Gemini | 13,487 | 41.1% | 21.4% | 4.06 |
+| Gemini | 13,487 | 41.1% | 50.3% | 4.06 |
 | Perplexity | 8,562 | 39.4% | 50.3% | 4.18 |
 | Copilot | 8,779 | 23.7% | 34.9% | 3.07 |
 | AI Mode | 88,392 | 22.5% | 39.5% | 4.43 |
@@ -37,16 +37,16 @@ Gemini went the opposite way. Coverage jumped from 51.8% to 84.1%. If you want t
 
 ChatGPT has 4.2% URL overlap with the organic top-10. 95.8% of its citations come from outside the SERP. You cannot win on ChatGPT through Google rankings alone. Brand mentions on Wikipedia and high-DR publishers do the heavy lifting there.
 
-AI Mode and Gemini are both Google products running on Gemini models. They share only 4.66% of cited domains (Jaccard 0.0466). Optimize for them as if they were unrelated platforms.
+AI Mode and Gemini are both Google products running on Gemini models. For the same question, AI Mode also cited 48% of the sites and 39% of the pages Gemini cited. Track them separately, but the same page can win in both.
 
 ---
 
 **Other findings worth your time:**
 
-- YouTube (9,868 citations) and Reddit (6,595) are the two single largest citation sources across all platforms. If you skip video and community content, you skip the two biggest pools.
+- YouTube (9,952 citations) and Reddit (7,063) are the two single largest citation sources across all platforms. If you skip video and community content, you skip the two biggest pools.
 - Cited passages lean difficult. The median Flesch score is 43, but uncited passages on the same pages score almost the same, so it is not a target.
 - The median dated page Gemini cites is 298 days old. 61.9% of its dated pages are from 2025-2026, but evergreen content from 2018-2022 still gets cited.
-- Across all platforms, moving from organic rank #10 to rank #1 is roughly a 9.3x improvement in citation probability.
+- At least one platform cited Google's #1 result for 73% of queries. For the #10 result it was 37%.
 
 ---
 
