@@ -30,7 +30,7 @@ If you only have five minutes, here is what to do this week. Every claim ties to
 
 ## Why This Study Exists, Round Two
 
-In March 2026 I published [a study](https://hackmd.io/@A09fyOMpSD2VYIJodmXHqQ/r1eJyqthdbe) on 520 queries across 6 AI platforms (42,971 citations). The headline finding was that AI Mode and Gemini were both leaking the cited passage inside the URL itself, via the [Web Text Fragments](https://web.dev/articles/text-fragments) anchor (`#:~:text=`). At the time, AI Mode hit 70.9% fragment coverage and Gemini hit 51.8%. That gave us our first passage-level look at what Google cites.
+In March 2026 I published [a study](https://organikpi.com/blog/geo-ai-search/decoded-42971-ai-citations-google-research/) on 520 queries across 6 AI platforms (42,971 citations). The headline finding was that AI Mode and Gemini were both leaking the cited passage inside the URL itself, via the [Web Text Fragments](https://web.dev/articles/text-fragments) anchor (`#:~:text=`). At the time, AI Mode hit 70.9% fragment coverage and Gemini hit 51.8%. That gave us our first passage-level look at what Google cites.
 
 Two months later, I ran the whole pipeline again. Bigger query set (5,000 instead of 520). Same six platforms. Same parsing logic. The results say two things very clearly.
 
@@ -672,7 +672,7 @@ The full pipeline is published. Run it yourself. Add categories. Test in other c
 8. Chromium / web.dev (2020). *Boldly link where no one has linked before: Text Fragments.* https://web.dev/articles/text-fragments
 9. Bright Data. *Google AI Mode Scraper Documentation.* https://brightdata.com
 10. Daniel Shashko (2026). *ai-citation-patterns (May 2026 dataset).* https://github.com/danishashko/ai-citation-patterns
-11. Daniel Shashko (March 2026). *Prior study: How Google Picks Which Sentences to Cite in AI Mode (Reverse-Engineering 42,971 Citations).* https://hackmd.io/@A09fyOMpSD2VYIJodmXHqQ/r1eJyqthdbe
+11. Daniel Shashko (March 2026). *Prior study: We Collected 42,971 AI Citations: What Google Points To in AI Mode and Gemini.* https://organikpi.com/blog/geo-ai-search/decoded-42971-ai-citations-google-research/
 
 **GEO/AEO and chunking**
 
