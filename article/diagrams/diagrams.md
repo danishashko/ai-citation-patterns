@@ -30,7 +30,7 @@ flowchart TD
     SR --> AZ
     SP --> AZ
     AZ --> ST["data/analysis/*.json + *.csv"]
-    AZ --> RD["07_readability_analysis.py"]
+    SC --> RD["10_measure_passages.py"]
     AZ --> FR["08_freshness_analysis.py"]
     ST --> CH["06_generate_charts.py"]
     CH --> R["reports/*.png"]
@@ -42,10 +42,10 @@ flowchart TD
 
 ```mermaid
 graph LR
-    A["https://example.com/page#:~:text=cited%20sentence%20here"]
+    A["https://example.com/page#:~:text=first%20words,last%20words"]
     A --> B["Base URL<br/>https://example.com/page"]
     A --> C["Fragment directive<br/>#:~:text="]
-    A --> D["URL-encoded cited sentence"]
+    A --> D["First and last words of the cited passage"]
     style C fill:#4285F4,color:#fff
     style D fill:#34A853,color:#fff
 ```
@@ -54,15 +54,15 @@ graph LR
 
 ```mermaid
 flowchart LR
-    Q["Same 5,000 queries"] --> AM["AI Mode → 0% URLs carry<br/>#:~:text= (was 70.9% in 2025)"]
-    Q --> G["Gemini → 84.1% URLs carry<br/>#:~:text= (was 51.8% in 2025)"]
+    Q["Same 5,000 queries"] --> AM["AI Mode → 0% URLs carry<br/>#:~:text= (was 70.9% in March 2026)"]
+    Q --> G["Gemini → 84.1% URLs carry<br/>#:~:text= (was 51.8% in March 2026)"]
     style AM fill:#EA4335,color:#fff
     style G fill:#34A853,color:#fff
 ```
 
 ---
 
-## Diagram 3 — Where Cited Sentences Live in the Source Page
+## Diagram 3 — Where Cited Passages Start in the Source Page
 
 Mean position **0.3704** across 9,968 fragment-resolved citations (t = −63.45 vs 0.50, p < 0.001).
 
@@ -143,43 +143,41 @@ graph TD
 
 ---
 
-## Diagram 6 — Cited Sentence Length: Hard 18-Word Ceiling
+## Diagram 6 — Length of the Passages Gemini Cites
 
-Across 11,346 sentence-level extractions:
+Across 10,179 passages measured on their source pages:
 
 ```mermaid
 graph LR
-    A["1–5 words<br/>682 (6.0%)"]
-    B["6–10 words<br/>5,133 (45.2%)"]
-    C["11–20 words<br/>5,531 (48.8%) ← sweet spot"]
-    D["21+ words<br/>0 cites in entire dataset"]
-    style A fill:#FBBC05
-    style B fill:#34A853,color:#fff
+    A["1–20 words<br/>177 (1.7%)"]
+    B["21–30 words<br/>928 (9.1%)"]
+    C["31–40 words<br/>2,806 (27.6%)"]
+    D["41–50 words<br/>4,326 (42.5%) ← median 43"]
+    E["51–60 words<br/>1,508 (14.8%)"]
+    F["61+ words<br/>434 (4.3%)"]
     style C fill:#34A853,color:#fff
-    style D fill:#EA4335,color:#fff
+    style D fill:#34A853,color:#fff
+    style B fill:#FBBC05
+    style E fill:#FBBC05
 ```
 
-Mean = 9.27 words · Median = 10 · IQR 7–11 · Max = 18.
+Median = 43 words · Middle half 37–49 · 99% longer than 18 words.
 
 ---
 
-## Diagram 7 — Readability Is Bimodal
+## Diagram 7 — Readability of Cited Passages
 
 ```mermaid
 graph LR
-    A["Very Easy (Flesch 90+)<br/>2,569 (22.9%)"]
-    B["Easy (80–89)<br/>1,351 (12.0%)"]
-    C["Standard (60–69)<br/>1,464 (13.1%)"]
-    D["Difficult (30–49)<br/>2,747 (24.5%)"]
-    E["Very Confusing (<30)<br/>2,302 (20.5%)"]
-    style A fill:#34A853,color:#fff
-    style B fill:#34A853,color:#fff,opacity:0.8
-    style C fill:#FBBC05
-    style D fill:#EA4335,color:#fff
-    style E fill:#EA4335,color:#fff
+    A["Very confusing (<30)<br/>3,054 (30.4%)"]
+    B["Difficult (30–49)<br/>3,355 (33.4%) ← peak"]
+    C["Fairly difficult (50–59)<br/>1,712 (17.1%)"]
+    D["Standard (60–69)<br/>1,161 (11.6%)"]
+    E["70 and above<br/>751 (7.5%)"]
+    style B fill:#4285F4,color:#fff
 ```
 
-Cited content is bimodal — elementary or technical. Mid-register prose is rare.
+Median Flesch Reading Ease = 43 across 10,033 passages of 20 words or more. One peak, not two.
 
 ---
 
@@ -203,7 +201,7 @@ graph TD
     style G fill:#FBBC05
 ```
 
-Median age = 298 days · 61.9% of dated cited URLs published in 2025–2026 · Long tail back to 1998.
+Gemini only. Median age = 298 days · 61.9% of dated cited URLs are from 2025–2026 · Long tail back to 1998.
 
 ---
 

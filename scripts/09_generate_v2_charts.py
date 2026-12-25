@@ -62,11 +62,11 @@ def save(fig, name):
 
 # ------- Load data -------
 ss = json.load(open("data/analysis/summary_stats.json"))
-rs = json.load(open("data/analysis/readability_stats.json"))
 fs = json.load(open("data/analysis/freshness_stats.json"))
 pos = pd.read_csv("data/analysis/positional_distribution.csv")
 dom = pd.read_csv("data/analysis/domain_frequency.csv")
-slen = pd.read_csv("data/analysis/sentence_length_stats.csv")
+passages = pd.read_csv("data/analysis/passage_lengths.csv")
+passages = passages[passages["status"] == "range"]
 
 # ============================================================
 # Chart 1: The death of text fragments in AI Mode (slope chart)
@@ -118,7 +118,7 @@ fig = go.Figure(go.Bar(
 ))
 fig.update_layout(**base_layout(
     "Three quarters of citations sit in the top half of the page",
-    f"Position of cited sentence within source page, n={int(pos['count'].sum()):,} matched citations"
+    f"Where each cited passage starts on its source page, n={int(pos['count'].sum()):,} matched citations"
 ))
 fig = style_axes(fig, xtitle="Position in document (decile, top -> bottom)",
                  ytitle="Share of citations")
@@ -128,27 +128,27 @@ fig.add_annotation(x="20-30%", y=21, text="<b>Peak: 19.3%</b>", showarrow=False,
 save(fig, "02_position_bias")
 
 # ============================================================
-# Chart 3: The 18-word ceiling on cited sentences
+# Chart 3: Length of cited passages
 # ============================================================
-slen_buckets = ["1-5", "6-10", "11-20", "21-30", "31+"]
-slen_vals = [682, 5133, 5531, 0, 0]
-colors3 = [NEUTRAL, ACCENT_2, ACCENT_2, "#f0f0f0", "#f0f0f0"]
+slen_buckets = ["1-10", "11-20", "21-30", "31-40", "41-50", "51-60", "61-100", "100+"]
+n_words = passages["passage_words"]
+slen_vals = pd.cut(n_words, [0, 10, 20, 30, 40, 50, 60, 100, float("inf")]).value_counts(sort=False).tolist()
+slen_pct = [v / len(n_words) * 100 for v in slen_vals]
 fig = go.Figure(go.Bar(
-    x=slen_buckets, y=slen_vals,
-    marker=dict(color=colors3),
-    text=[f"{v:,}" for v in slen_vals],
+    x=slen_buckets, y=slen_pct,
+    marker=dict(color=[ACCENT_2 if b in ("31-40", "41-50", "51-60") else NEUTRAL for b in slen_buckets]),
+    text=[f"{v:.1f}%" for v in slen_pct],
     textposition="outside", textfont=dict(size=13, color=INK),
-    hovertemplate="%{x} words: %{y:,}<extra></extra>",
+    hovertemplate="%{x} words: %{y:.1f}%<extra></extra>",
 ))
 fig.update_layout(**base_layout(
-    "Nothing over 18 words gets cited",
-    f"Word count of {int(sum(slen_vals)):,} cited sentences (mean {ss['summary']['avg_cited_sentence_words']}, median 10, max 18)"
+    f"The median passage Gemini cites is {n_words.median():.0f} words",
+    f"Words between the start and end marker on the source page, {len(n_words):,} Gemini passages, May 2026"
 ))
-fig = style_axes(fig, xtitle="Sentence length (words)", ytitle="Cited sentences")
-fig.add_annotation(x="21-30", y=2500, text="<b>Hard ceiling at 18 words</b><br>0 citations beyond this point",
-                   showarrow=True, arrowhead=2, ax=-70, ay=-30, arrowcolor=ACCENT,
-                   font=dict(size=13, color=ACCENT), bgcolor="white")
-save(fig, "03_sentence_length")
+fig = style_axes(fig, xtitle="Passage length (words)", ytitle="Share of cited passages")
+fig.update_xaxes(type="category")
+fig.update_yaxes(ticksuffix="%", range=[0, 50])
+save(fig, "03_passage_length")
 
 # ============================================================
 # Chart 4: Top 15 domains
@@ -233,39 +233,29 @@ fig.update_layout(barmode="group", legend=dict(orientation="h", x=0, y=1.05,
 save(fig, "06_serp_alignment")
 
 # ============================================================
-# Chart 7: Readability bimodal split
+# Chart 7: Readability of cited passages
 # ============================================================
-flesch = rs["flesch_ease_distribution"]
-order = ["Very Confusing (<30)", "Difficult (30-49)", "Fairly Difficult (50-59)",
-         "Standard (60-69)", "Fairly Easy (70-79)", "Easy (80-89)", "Very Easy (90-100)"]
-labels7 = ["Very<br>Confusing<br>(<30)", "Difficult<br>(30-49)", "Fairly<br>Difficult<br>(50-59)",
-           "Standard<br>(60-69)", "Fairly<br>Easy<br>(70-79)", "Easy<br>(80-89)", "Very Easy<br>(90-100)"]
-vals = [flesch[k] for k in order]
-total = sum(vals)
-pct7 = [v / total * 100 for v in vals]
-
-# Color: peaks accent, valley gray
-peak_idx = [vals.index(max(vals[:3])), vals.index(max(vals[4:]), 4)]
-colors7 = [ACCENT if i in peak_idx else (NEUTRAL if v / total < 0.07 else ACCENT_2) for i, v in enumerate(vals)]
+flesch = passages["flesch"].dropna()
+labels7 = ["Very confusing<br>(<30)", "Difficult<br>(30-49)", "Fairly difficult<br>(50-59)",
+           "Standard<br>(60-69)", "Fairly easy<br>(70-79)", "Easy<br>(80-89)", "Very easy<br>(90+)"]
+vals = pd.cut(flesch, [float("-inf"), 30, 50, 60, 70, 80, 90, float("inf")], right=False).value_counts(sort=False).tolist()
+pct7 = [v / len(flesch) * 100 for v in vals]
 
 fig = go.Figure(go.Bar(
-    x=labels7, y=pct7, marker=dict(color=colors7),
+    x=labels7, y=pct7, marker=dict(color=[ACCENT_2 if v == max(vals) else NEUTRAL for v in vals]),
     text=[f"{v:.1f}%" for v in pct7], textposition="outside",
     textfont=dict(size=12, color=INK),
-    hovertemplate="%{x}: %{y:.1f}% (%{customdata:,} sentences)<extra></extra>",
+    hovertemplate="%{x}: %{y:.1f}% (%{customdata:,} passages)<extra></extra>",
     customdata=vals,
 ))
 fig.update_layout(**base_layout(
-    "Readability is bimodal: Google cites the simple and the dense, not the middle",
-    f"Flesch Reading Ease distribution across {total:,} cited sentences",
+    f"Cited passages lean difficult: the median Flesch score is {flesch.median():.0f}",
+    f"Flesch Reading Ease of {len(flesch):,} Gemini passages of 20 words or more, May 2026",
     height=560,
 ))
-fig = style_axes(fig, xtitle="Flesch Reading Ease", ytitle="Share of cited sentences")
-fig.update_yaxes(ticksuffix="%", range=[0, 30])
-fig.add_annotation(x="Fairly<br>Difficult<br>(50-59)", y=8, text="<b>Dead zone:</b><br>only 2.6%",
-                   showarrow=True, arrowhead=2, ax=0, ay=-40, arrowcolor=NEUTRAL,
-                   font=dict(size=12, color=NEUTRAL))
-save(fig, "07_readability_bimodal")
+fig = style_axes(fig, xtitle="Flesch Reading Ease", ytitle="Share of cited passages")
+fig.update_yaxes(ticksuffix="%", range=[0, 40])
+save(fig, "07_readability")
 
 # ============================================================
 # Chart 8: Freshness by year
@@ -279,8 +269,8 @@ fig = go.Figure(go.Bar(
     hovertemplate="%{x}: %{y:,} pages<extra></extra>",
 ))
 fig.update_layout(**base_layout(
-    "61.9% of dated cited pages were published in 2025 or 2026",
-    f"Publication year of cited source pages, n={sum(counts):,} pages with extractable dates",
+    "61.9% of dated pages Gemini cited are from 2025 or 2026",
+    f"Publication year of pages cited by Gemini, n={sum(counts):,} pages with extractable dates",
 ))
 fig = style_axes(fig, xtitle="Publication year", ytitle="Cited pages")
 fig.add_annotation(x=2025.5, y=max(counts) + 100, text="<b>2025-2026: 2,538 pages</b>",

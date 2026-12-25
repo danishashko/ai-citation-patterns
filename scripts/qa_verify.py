@@ -44,10 +44,16 @@ print(f"\nposition mean: {ss.get('position_mean')}")
 print(f"position t-stat: {ss.get('position_t_stat')}")
 print(f"position p-value: {ss.get('position_p_value')}")
 print(f"position n: {ss.get('position_n')}")
-print(f"sentence words mean: {ss.get('sentence_words_mean')}")
-print(f"sentence words median: {ss.get('sentence_words_median')}")
-print(f"sentence words max: {ss.get('sentence_words_max')}")
-print(f"sentence words n: {ss.get('sentence_words_n')}")
+print(f"fragment marker words mean: {ss.get('sentence_words_mean')}")
+print(f"fragment marker words median: {ss.get('sentence_words_median')}")
+print(f"fragment marker words max: {ss.get('sentence_words_max')}")
+print(f"fragment marker words n: {ss.get('sentence_words_n')}")
+
+# 7b. Passage length and readability, measured on the source pages
+pl = pd.read_csv(A / "passage_lengths.csv")
+pl = pl[pl["status"] == "range"]
+print(f"passages: {len(pl):,}, median words: {pl['passage_words'].median():.0f}, over 18 words: {(pl['passage_words'] > 18).mean():.1%}")
+print(f"passage Flesch median: {pl['flesch'].median():.1f} (n={pl['flesch'].notna().sum():,})")
 
 # 8. SERP join
 print("\n[8] Citation vs SERP rank file:")

@@ -8,19 +8,19 @@ I rebuilt my AI citation study from scratch on the May 2026 versions of Google A
 
 **The headline:**
 
-In March 2026, AI Mode citation URLs carried `#:~:text=` fragments that pinned the exact sentence Google pulled. Coverage was 70.9%. You could decode the URL and see the cited sentence.
+In March 2026, AI Mode citation URLs carried `#:~:text=` fragments that marked the passage Google pulled. Coverage was 70.9%. You could decode the URL and see where the cited passage starts and ends.
 
 Two months later (May 2026), AI Mode fragment coverage is 0.0%. Out of 88,392 AI Mode citations, zero have fragments.
 
-Gemini went the opposite way. Coverage jumped from 51.8% to 84.1%. If you want to see what sentence Google pulls, Gemini is now your only window.
+Gemini went the opposite way. Coverage jumped from 51.8% to 84.1%. If you want to see which passage Google pulls, Gemini is now your only window.
 
 ---
 
 **Three tips you can act on this week:**
 
-1. **Stop scraping AI Mode for the cited sentence.** Pivot fragment monitoring to Gemini.
-2. **Front-load your factual claims.** Mean cited position is at 37% of the page. Top three paragraphs are your citation zone.
-3. **Cap key claims at 18 words.** Mean cited sentence is 9.27 words. Median 10. Max in the entire dataset is 18. Long sentences get zero citations.
+1. **Stop scraping AI Mode for the cited passage.** Pivot fragment monitoring to Gemini.
+2. **Front-load your factual claims.** The mean cited passage starts 37% down the page, and three quarters start in the top half.
+3. **Write passages that stand on their own.** The median passage Gemini cites is 43 words, and about seven in ten hold two or more full sentences.
 
 ---
 
@@ -44,15 +44,15 @@ AI Mode and Gemini are both Google products running on Gemini models. They share
 **Other findings worth your time:**
 
 - YouTube (9,868 citations) and Reddit (6,595) are the two single largest citation sources across all platforms. If you skip video and community content, you skip the two biggest pools.
-- Readability is bimodal. 22.9% Very Easy (Flesch 90+), 24.5% Difficult (Flesch 30-49). The middle (Fairly Difficult, 50-59) is only 2.6% of citations. Match readability to query intent. Avoid the muddled middle.
-- Median cited page is 298 days old. 61.9% of dated citations are from 2025-2026. Freshness preference tightened since my March 2026 run but evergreen content from 2018-2022 still gets cited.
+- Cited passages lean difficult. The median Flesch score is 43, but uncited passages on the same pages score almost the same, so it is not a target.
+- The median dated page Gemini cites is 298 days old. 61.9% of its dated pages are from 2025-2026, but evergreen content from 2018-2022 still gets cited.
 - Across all platforms, moving from organic rank #10 to rank #1 is roughly a 9.3x improvement in citation probability.
 
 ---
 
 **Full article + open data + code:**
 
-GitHub: https://github.com/danishashko/grounding-citation-analysis
+GitHub: https://github.com/danishashko/ai-citation-patterns
 
 Bright Data made the multi-platform scraping possible at this scale.
 

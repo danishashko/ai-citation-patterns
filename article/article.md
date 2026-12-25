@@ -1,6 +1,6 @@
 # Google Killed Text Fragments in AI Mode. Here Is What 153,425 Citations Say to Do About It.
 
-*By Daniel Shashko | May 2026 | [LinkedIn](https://www.linkedin.com/in/daniel-shashko/) | [GitHub](https://github.com/danishashko/grounding-citation-analysis)*
+*By Daniel Shashko | May 2026 | [LinkedIn](https://www.linkedin.com/in/daniel-shashko/) | [Live version](https://organikpi.com/blog/seo-strategy/ai-mode-text-fragments-dead-153425-citations/) | [Code and data](https://github.com/danishashko/ai-citation-patterns)*
 
 ---
 
@@ -8,67 +8,39 @@
 
 If you only have five minutes, here is what to do this week. Every claim ties to data later in the article.
 
-1. **Stop scraping `#:~:text=` fragments out of AI Mode URLs.** AI Mode now ships zero text fragments in its citation URLs. The trick that worked in early 2025 is gone. Your monitoring scripts are returning empty strings.
-2. **Pivot your fragment scraping to Gemini.** Gemini moved the other way. 84.1% of Gemini citation URLs now carry the fragment, up from 51.8%. Gemini is the new sentence-level signal source.
-3. **Front-load your factual claims.** Across 9,968 matched citations, the mean position of a cited sentence is at 37% of the page. Three quarters sit in the top half. If your key fact is in section 7, it will not get cited.
-4. **Cap key sentences at 18 words.** Mean cited sentence is 9.27 words. Median is 10. Max in the entire dataset is 18. Anything longer was cited zero times.
-5. **Write one claim per sentence.** Compound, hedged, multi-clause sentences never appear in the cited set. The pipeline scores atomic facts.
-6. **Optimize separately for AI Mode and Gemini.** They share only 4.66% of cited domains (Jaccard 0.0466). Same parent company, almost no source overlap.
-7. **Match readability to query type, not to a target grade level.** Cited sentences split bimodally: 24.5% are very confusing (Flesch under 30) and 22.9% are very easy (Flesch 90+). The middle ground (Flesch 50-59) is only 2.6% of citations. Plain language for plain queries, dense technical for technical queries. Do not aim for the middle.
-8. **For Perplexity and Copilot, double down on traditional ranking.** Perplexity has 50.3% domain overlap with the organic top-10. Copilot has the lowest mean rank when found (3.07). Rank well in Google or Bing and you get cited.
-9. **For ChatGPT, you cannot win through Google rankings alone.** Only 4.2% of ChatGPT URL citations rank in the organic top-10. Brand mentions on high-authority sites matter more than backlinks here.
-10. **Treat YouTube and Reddit as primary citation surfaces.** YouTube alone got 9,868 citations (76% of queries hit it at least once). Reddit got 6,595. If you are not creating video and community content, you are skipping the two largest citation pools.
-11. **Do not chase freshness for AI Mode.** Median cited page is 298 days old. Half of all dated citations are between 1998 and 2024. Evergreen authority beats publishing dates.
-12. **Track citations per platform, not in aggregate.** Grok returns 35.79 citations per query. Gemini returns 7.06. Aggregate stats hide the per-platform behavior you need to act on.
+1. **Stop scraping `#:~:text=` fragments out of AI Mode URLs.** AI Mode now ships zero [text fragments](https://organikpi.com/blog/geo-ai-search/decoded-42971-ai-citations-google-research/) in its citation URLs. The trick that still worked in March 2026 is gone. Your monitoring scripts are returning empty strings.
+2. **Pivot your fragment scraping to Gemini.** Gemini moved the other way. 84.1% of Gemini citation URLs now carry the fragment, up from 51.8%. Gemini is the new passage-level signal source.
+3. **Front-load your factual claims.** Across 9,968 matched Gemini citations, the mean position of a cited passage is at 37% of the page. Three quarters start in the top half.
+4. **Write passages that stand on their own.** The median passage Gemini cites is 43 words, and about seven in ten hold two or more full sentences. A short paragraph that answers one question fits that shape. Our guide to [clear, single-claim sentences](https://organikpi.com/blog/content-strategy/atomic-sentence-seo-ai-citations/) covers how to write one.
+5. **Optimize separately for AI Mode and Gemini.** They share only 4.66% of cited domains (Jaccard 0.0466). Same parent company, almost no source overlap.
+6. **Do not chase a readability score.** Cited passages have [a median Flesch score of 43](https://organikpi.com/blog/content-strategy/bimodal-readability-ai-search/), which counts as difficult. Uncited passages on the same pages score almost the same, so the score is not a target.
+7. **For Perplexity and Copilot, double down on traditional ranking.** Perplexity has 50.3% domain overlap with the organic top-10. Copilot has the lowest mean rank when found (3.07).
+8. **For ChatGPT, you cannot win through Google rankings alone.** Only 4.2% of ChatGPT URL citations rank in the organic top-10. [Bing shows a similar pattern](https://organikpi.com/blog/geo-ai-search/chatgpt-citations-bing-overlap-study/), with 10.2% of cited URLs in its top 20. Brand mentions on high-authority sites matter more than backlinks here.
+9. **Treat [YouTube](https://organikpi.com/blog/distribution/youtube-reddit-wikipedia-ai-citation-dominance/) and Reddit as primary citation surfaces.** YouTube alone got 9,868 citations (69% of queries hit it at least once). Reddit got 6,595. If you are not creating video and community content, you are skipping the two largest citation pools.
+10. **Do not treat a recent date as a requirement.** The median dated page Gemini cites is 298 days old, and 38% of its dated pages are from 2024 or earlier. We have no page dates for the other five platforms.
+11. **Track citations per platform, not in aggregate.** Grok returns 35.79 citations per query. Gemini returns 7.06. Aggregate stats hide the per-platform behavior you need to act on.
 
 ---
 
 ## TL;DR
 
-> **Every Google AI Mode citation URL used to contain a hidden `#:~:text=` fragment that pinned the exact sentence Google pulled. As of May 2026, that fragment is gone. AI Mode citations now ship as plain page URLs.**
-> Gemini went the other direction and now embeds fragments in 84% of its citations. We rebuilt the dataset from scratch on the May 2026 versions of all six platforms.
 >
-> **Dataset: 153,425 citations across 5,000 queries on 6 platforms:**
->
-> | Platform | Citations | % of Total | Citations per Query | Fragment Coverage |
-> |---|---|---|---|---|
-> | AI Mode | 88,392 | 57.6% | 17.99 | **0.0%** |
-> | Grok | 30,676 | 20.0% | 35.79 | 0.0% |
-> | Gemini | 13,487 | 8.8% | 7.06 | **84.1%** |
-> | Copilot | 8,779 | 5.7% | 10.11 | 0.0% |
-> | Perplexity | 8,562 | 5.6% | 8.83 | 0.0% |
-> | ChatGPT | 3,529 | 2.3% | 19.28 | 0.0% |
->
-> Fragment-bearing citations come exclusively from Gemini in the May 2026 dataset. We have 11,346 sentence-level extractions, all from Gemini.
->
-> **Key findings:**
-> - The `#:~:text=` fragment is in **0% of AI Mode** citations and **84.1% of Gemini** citations. The roles flipped between my March 2026 study and this May 2026 run.
-> - Cited sentences cluster in the **top 37% of source pages** (mean position 0.3704, n=9,968). Top bias is even sharper than in 2025.
-> - Median cited sentence is **10 words**. Mean is 9.27. Nothing over 18 words was cited in the entire dataset.
-> - **AI Mode and Gemini share only 4.66% of cited domains** (Jaccard 0.0466). Both are Google products. Both run on Gemini models. They cite almost completely different pages.
-> - **YouTube** (9,868 citations) and **Reddit** (6,595) are the two single largest citation sources. Health, finance, and tech queries dominate the top categories.
-> - Only **23.05% of cited URLs** appear in the organic top-10 SERP for the same query. Mean rank when present is 4.27.
-> - Cited sentences show a **bimodal readability split**: 22.9% Very Easy (Flesch 90 plus), 20.5% Very Confusing (Flesch under 30). The middle (Fairly Difficult, Flesch 50-59) is only 2.6%. Median Flesch Reading Ease is 66.4.
-> - The **median cited page is 298 days old**. 61.9% of dated cited pages were published in 2025 or 2026. The freshness signal got stronger between 2025 and 2026, but plenty of 2018-2022 content still gets cited.
->
-> **Code:** [github.com/danishashko/grounding-citation-analysis](https://github.com/danishashko/grounding-citation-analysis)
-> **Data pipeline:** Bright Data scrapers for all 6 platforms, `#:~:text=` parser, source page scraper, statistical analysis.
 
 ---
 
 ## Why This Study Exists, Round Two
 
-In March 2026 I published [a study](https://hackmd.io/@A09fyOMpSD2VYIJodmXHqQ/r1eJyqthdbe) on 520 queries across 6 AI platforms (42,971 citations). The headline finding was that AI Mode and Gemini were both leaking the cited sentence inside the URL itself, via the [Web Text Fragments](https://web.dev/text-fragments/) anchor (`#:~:text=`). At the time, AI Mode hit 70.9% fragment coverage and Gemini hit 51.8%. That gave us our first sentence-level look at how Google chunked source content for grounding.
+In March 2026 I published [a study](https://hackmd.io/@A09fyOMpSD2VYIJodmXHqQ/r1eJyqthdbe) on 520 queries across 6 AI platforms (42,971 citations). The headline finding was that AI Mode and Gemini were both leaking the cited passage inside the URL itself, via the [Web Text Fragments](https://web.dev/articles/text-fragments) anchor (`#:~:text=`). At the time, AI Mode hit 70.9% fragment coverage and Gemini hit 51.8%. That gave us our first passage-level look at what Google cites.
 
-Fifteen months later, I ran the whole pipeline again. Bigger query set (5,000 instead of 520). Same six platforms. Same parsing logic. The results say two things very clearly.
+Two months later, I ran the whole pipeline again. Bigger query set (5,000 instead of 520). Same six platforms. Same parsing logic. The results say two things very clearly.
 
-**One: Google quietly killed text fragments in AI Mode.** Not 70.9% to 30%. Not even 70.9% to 5%. Zero. Out of 88,392 AI Mode citations, none carry a `#:~:text=` fragment. Either Google flipped a flag or shipped a different citation renderer in late 2025. Either way, the breadcrumb is gone.
+**One: Google quietly killed text fragments in AI Mode.** Out of 88,392 [AI Mode citations](https://organikpi.com/blog/technical-seo/decode-ai-mode-text-fragments-tutorial/), none carry a `#:~:text=` fragment. Either Google flipped a flag or shipped a different citation renderer between March and May 2026. Either way, the breadcrumb is gone.
 
-**Two: Gemini doubled down on fragments.** Gemini coverage went up from 51.8% to 84.1%. Gemini is now the only platform of the six that exposes which sentence got pulled.
+**Two: Gemini doubled down on fragments.** Gemini coverage went up from 51.8% to 84.1%. Gemini is now the only platform of the six that exposes which passage got pulled.
 
-That single change reorders the SEO playbook for AI search. The old "scrape AI Mode for the cited sentence" trick is dead. The new sentence-level signal lives on Gemini. And the broader question, which pages get cited, has new answers at the larger sample size.
+That single change reorders the SEO playbook for AI search. The old "scrape AI Mode for the cited passage" trick is dead. The new passage-level signal lives on Gemini. And the broader question, which pages get cited, has new answers at the larger sample size.
 
-The chart below shows what happened in fifteen months.
+The chart below shows what happened in two months.
 
 ![Fragment death](../reports/v2/01_fragment_death.png)
 
@@ -78,19 +50,19 @@ The chart below shows what happened in fifteen months.
 
 For background, here is the mechanism that AI Mode quietly turned off.
 
-Google's [Web Text Fragments](https://web.dev/text-fragments/) spec lets a URL point to a specific passage on a page. When the browser opens the URL, it scrolls to and highlights that passage. The format is:
+Google's [Web Text Fragments](https://web.dev/articles/text-fragments) spec lets a URL point to a specific passage on a page. When the browser opens the URL, it scrolls to and highlights that passage. The format is:
 
 ```
 #:~:text=[prefix-,]textStart[,textEnd][,-suffix]
 ```
 
-In early 2025, AI Mode's citation URLs all looked like this:
+In March 2026, most AI Mode citation URLs looked like this:
 
 ```
 https://www.healthline.com/nutrition/intermittent-fasting-guide#:~:text=Intermittent%20fasting%20is%20an%20eating%20pattern%20that%20cycles%20between%20periods%20of%20fasting%20and%20eating
 ```
 
-Decode that fragment and you get the exact sentence Google pulled to ground its answer:
+Decode that fragment and you get the text Google pointed to. This one holds a full sentence. Most hold only the first and last few words of a longer passage:
 
 ```
 Intermittent fasting is an eating pattern that cycles between periods of fasting and eating
@@ -104,7 +76,7 @@ Then it stopped. As of the May 2026 collection window, AI Mode citation URLs are
 https://www.healthline.com/nutrition/intermittent-fasting-guide
 ```
 
-Same source. Same domain. No more sentence pin. Gemini went the opposite direction and now embeds fragments in 84.1% of citations, so the same trick still works on Gemini. We process Gemini fragments to recover sentence-level data for findings 2-4 and 7 in this article.
+Same source. Same domain. No more passage pin. Gemini went the opposite direction and now embeds fragments in 84.1% of citations, so the same trick still works on Gemini. We process Gemini fragments to recover passage-level data for findings 2, 3 and 7 in this article.
 
 ---
 
@@ -150,25 +122,27 @@ All 5,000 queries were sent to each of the 6 platforms through Bright Data scrap
 
 The big spread in "queries answered" is real. ChatGPT only returned cited responses for 183 of the 5,000 queries because it routes most simple factual questions through its own knowledge instead of grounded search. AI Mode returned cited responses for 4,913 queries (98.3%). Grok answered 857 queries but returned 35.79 citations per query, the highest in the set, so it still ends up at 20% of the total dataset by volume.
 
-### Parsing Cited Sentences
+### Parsing Cited Passages
 
-For Gemini citations, we parse the `#:~:text=` fragment with `urllib.parse.unquote()` and pull the `textStart` component. That gives us 11,346 exact sentence extractions. AI Mode no longer ships fragments, so we treat AI Mode at the URL and domain level only.
+For Gemini citations, we decode the `#:~:text=` fragment. In most cases it holds two short markers, the first few words of the passage (`textStart`) and the last few (`textEnd`). Everything between them is the cited passage. AI Mode no longer ships fragments, so we treat AI Mode at the URL and domain level only.
 
-### Matching Sentences to Source Pages
+To measure a passage, we find both markers in the text of the source page and count every word from the first to the last. That worked for 10,179 of the 11,346 fragments (89.7%). The rest had no saved page, a page whose text had changed, or a marker that did not match. About 3% come out longer than 100 words. Most of those are false matches, which is why we report medians.
 
-For each Gemini fragment, we fetch the source page and locate the cited sentence by:
+### Matching Passages to Source Pages
+
+For each Gemini fragment, we fetch the source page and locate the opening words of the cited passage by:
 
 1. Exact substring match (primary)
 2. Token overlap of 60% or higher (fallback for paraphrased citations)
 
-Position in the document is `block_index / total_blocks`, where blocks are paragraphs, headings, list items, and table rows. We matched 9,968 of the 11,346 cited sentences (87.9%).
+Position in the document is `block_index / total_blocks`, where blocks are paragraphs, headings, list items, and table rows. We matched 9,968 of the 11,346 fragments (87.9%).
 
 ### What We Tested
 
 | Question | Test | Threshold |
 |---|---|---|
 | Do citations cluster near the top? | One-sample t-test, mean position less than 0.5 | p < 0.05 |
-| Is there a preferred sentence length? | Distribution analysis | n/a |
+| How long are cited passages? | Distribution analysis | n/a |
 | How much do platforms overlap? | Jaccard similarity on domains | n/a |
 | Does AI alignment with organic SERP differ by platform? | Per-platform overlap rates | n/a |
 | Has freshness behavior shifted? | Year-of-publication distribution | n/a |
@@ -179,8 +153,8 @@ Position in the document is `block_index / total_blocks`, where blocks are parag
 
 | Study | Sample | Granularity | Method | Unique Contribution |
 |---|---|---|---|---|
-| **This study (May 2026)** | 5,000 queries, 153,425 citations, 6 platforms | URL plus sentence (Gemini) | Bright Data scrapers + fragment parser | Documents the death of AI Mode fragments. Largest cross-platform citation dataset to date with sentence-level data on Gemini. |
-| **Prior study (March 2026)** | 520 queries, 42,971 citations, 6 platforms | Sentence (AI Mode + Gemini) | Same pipeline | First sentence-level look at AI Mode citations. |
+| **This study (May 2026)** | 5,000 queries, 153,425 citations, 6 platforms | URL plus passage (Gemini) | Bright Data scrapers + fragment parser | Documents the end of AI Mode fragments. Passage-level data on Gemini. |
+| **Prior study (March 2026)** | 520 queries, 42,971 citations, 6 platforms | Passage markers (AI Mode + Gemini) | Same pipeline | Passage markers for AI Mode citations. |
 | **Ahrefs** (2025, 1.9M citations) | 1M AI Overviews | Page level | Custom crawler | 76% of AI Overview citations come from organic top-10. |
 | **Ahrefs** (2025, 15K prompts) | ChatGPT, Gemini, Copilot | URL level | Multi-platform crawl | Only 12% of AI-cited URLs rank in non-Google organic top-10. |
 | **Ahrefs** (2025, 17M citations) | 7 platforms | URL plus pub date | Brand Radar | AI cites content 25.7% fresher than organic SERPs. |
@@ -189,54 +163,32 @@ Position in the document is `block_index / total_blocks`, where blocks are parag
 
 What is new here:
 
-1. **First documented case of AI Mode dropping fragments at scale**: 70.9% to 0% in 15 months.
-2. **Largest single-pipeline citation dataset**: 153,425 citations across 6 platforms on the same query set.
+1. **AI Mode dropping fragments**: 70.9% to 0% in two months.
+2. **One pipeline for six platforms**: 153,425 citations across 6 platforms on the same query set.
 3. **Per-platform behavior matrix**: queries answered, citations per query, fragment coverage, SERP overlap.
 4. **Reproducible**: all code and queries are public.
 
 ---
 
-## What the Data Tells Us About Google's Chunking
+## What a Cited Passage Looks Like
 
-The 11,346 Gemini fragments still let us read the fingerprint of Google's chunking pipeline.
+The Gemini fragments show the shape of the text Google points to. They do not show how Google splits or scores a page internally.
 
-### Three Numbers That Tell the Story
+- **A short paragraph.** The median is 43 words, and 85% fall between 31 and 60 words.
+- **More than one sentence.** About seven in ten hold two or more full sentences.
+- **A clean start.** 96% begin at the start of a sentence, heading or list item.
 
-- **Zero mid-sentence fragments.** Not one extraction starts or ends inside a sentence.
-- **Hard ceiling at 18 words.** No multi-sentence spans. No paragraph pulls.
-- **Mean 9.27 words, median 10.** Single-fact statements only.
+### How to Use This
 
-### What This Rules Out
+Write paragraphs that make sense when someone reads only that paragraph. Name the subject instead of writing "it" or "this". Put the answer in the opening sentence, then add the number, condition or example that supports it.
 
-| Chunking Strategy | How It Works | Fits Our Data? |
-|---|---|---|
-| Fixed-size (e.g. 512 tokens) | Split every N characters, ignore boundaries | No. We see no mid-sentence breaks. |
-| Recursive character splitting | Paragraph then sentence then word | No. Allows sub-sentence fragments. |
-| Paragraph-level chunking | Each `<p>` block is one chunk | No. Paragraphs are usually longer than 18 words. |
-| Sliding window (fixed tokens) | Overlapping windows, arbitrary starts | No. Would produce partial sentences at edges. |
-| Semantic clustering | Group sentences by embedding similarity | Possible at retrieval, but the chunks are still sentence-bounded. |
-| **Sentence-boundary chunking with scoring** | Split at sentence boundaries, score each one | **Yes.** Matches all three numbers. |
-
-### What This Means: Write Atomic Facts
-
-An atomic fact is a self-contained, single-claim sentence that makes sense on its own. The 6-15 word range that Google's pipeline rewards maps directly to this:
-
-- *"Intermittent fasting cycles between periods of eating and fasting."* (8 words). Gets cited.
-- *"Studies have suggested that intermittent fasting may, depending on the individual's metabolic profile, produce varying outcomes when compared with continuous caloric restriction approaches."* (24 words). Never cited.
-
-The first is one claim. The second is a compound, hedged, multi-clause sentence. Google's pipeline picks the first and skips the second. Every time.
-
-### Why Position Matters Through a Chunking Lens
-
-The strong top-of-page bias (see Finding 2) lines up with how BM25-style scoring works on sentence-level chunks. Sentences near the top of a page tend to contain query terms in close proximity, because page intros are written to answer the core question directly.
-
-**If your article opens with a clear definition or a direct answer, that sentence is sitting in the highest-probability citation zone on the entire page.**
+These length figures have a limit. They cover only passages Gemini cited, so they cannot show that a 43-word paragraph gets cited more often than a 90-word one.
 
 ---
 
 ## Findings
 
-> **Dataset:** 153,425 citations across 5,000 queries on 6 platforms (AI Mode, Gemini, ChatGPT, Perplexity, Copilot, Grok). Fragment-bearing citations come from Gemini only (n=11,346, 7.4% of total). Source pages successfully matched: 9,968 positional samples.
+>
 
 ### Finding 1: AI Mode Now Returns Zero Text Fragments
 
@@ -248,20 +200,21 @@ The single biggest change since the March 2026 run.
 | **Gemini** | 51.8% | **84.1%** |
 | ChatGPT, Perplexity, Copilot, Grok | 0% | 0% (unchanged) |
 
-Out of 88,392 AI Mode citations in the new dataset, exactly zero carry a `#:~:text=` fragment. Either Google patched the citation renderer or flipped a feature flag. Either way, the sentence-level signal is no longer leaking through AI Mode URLs.
+Out of 88,392 AI Mode citations in the new dataset, exactly zero carry a `#:~:text=` fragment. Either Google patched the citation renderer or flipped a feature flag. Either way, the passage-level signal is no longer leaking through AI Mode URLs.
 
-Gemini moved the other way. 11,346 of 13,487 Gemini citations (84.1%) now carry the fragment. If you want to see what sentence Google pulled, Gemini is now your only window. AI Mode is closed.
+Gemini moved the other way. 11,346 of 13,487 Gemini citations (84.1%) now carry the fragment. If you want to see which passage Google pulled, Gemini is now your only window. AI Mode is closed.
 
 **What this means for SEO:**
-- Update your monitoring scripts. Any pipeline that scrapes `#:~:text=` from AI Mode URLs is returning empty strings now.
-- Pivot fragment-based research to Gemini. The 84.1% coverage rate is high enough to study chunking and sentence-level extraction at scale.
-- For AI Mode, study citations at the URL and domain level only. The sentence pin is gone.
 
-### Finding 2: Citations Cluster in the Top Third
+- Update your monitoring scripts. Any pipeline that scrapes `#:~:text=` from AI Mode URLs is returning empty strings now.
+- Pivot fragment-based research to [Gemini](https://organikpi.com/blog/geo-ai-search/gemini-sge-optimization-complete-guide/). The 84.1% coverage rate is high enough to study cited passages at scale.
+- For AI Mode, study citations at the URL and domain level only. The passage pin is gone.
+
+### Finding 2: Citations Cluster in the Top Half
 
 ![Position bias](../reports/v2/02_position_bias.png)
 
-Across 9,968 matched Gemini citations, the mean position of the cited sentence is at **37.04%** through the source page. The peak decile is 20-30% (19.3% of all citations). The bottom decile (90-100%) is only 0.91%.
+Across 9,968 matched Gemini citations, the mean position of the cited passage is at **37.04%** through the source page. The peak decile is 20-30% (19.3% of all citations). The bottom decile (90-100%) is only 0.91%.
 
 Decile breakdown:
 
@@ -278,32 +231,34 @@ Decile breakdown:
 | 80-90% | 233 | 2.34% |
 | 90-100% | 91 | 0.91% |
 
-**74.9% of all cited sentences appear in the first half of the page.** The bottom quarter holds only 7.4%. The t-test against a uniform distribution returns t = -63.45, p effectively 0.
+**74.9% of all cited passages start in the first half of the page.** The last 30% of the page holds only 7.4%. The t-test against a uniform distribution returns t = -63.45, p effectively 0.
 
-**What this means for SEO:** Your most citable claims belong in the first three to four paragraphs. Anything below the fold has roughly 1/4 the citation probability.
+**What this means for SEO:** Your most citable claims belong in the [top half of the page](https://organikpi.com/blog/content-strategy/top-of-page-positional-bias-ai-citations/). The second half of the page holds a quarter of the citations.
 
-### Finding 3: Sentence Length Caps at 18 Words
+### Finding 3: The Median Cited Passage Is 43 Words
 
-![Sentence length](../reports/v2/03_sentence_length.png)
+![Bar chart of cited passage length in Gemini. 27.6% run 31 to 40 words, 42.5% run 41 to 50 and 14.8% run 51 to 60.](../reports/v2/03_passage_length.png)
 
-The mean cited sentence is **9.27 words**. Median is 10. Standard deviation is 2.36. Maximum across 11,346 cited sentences is **18 words**. Nothing longer.
+We measured the full text of 10,179 passages. The median is **43 words**. The middle half runs 37 to 49 words. 99% are longer than 18 words.
 
-| Word count bucket | Sentences | Share |
+| Passage length | Passages | Share |
 |---|---|---|
-| 1-5 words | 682 | 6.0% |
-| 6-10 words | 5,133 | 45.2% |
-| 11-20 words | 5,531 | 48.7% |
-| 21+ words | 0 | 0.0% |
+| 1-10 words | 17 | 0.2% |
+| 11-20 words | 160 | 1.6% |
+| 21-30 words | 928 | 9.1% |
+| 31-40 words | 2,806 | 27.6% |
+| 41-50 words | 4,326 | 42.5% |
+| 51-60 words | 1,508 | 14.8% |
+| 61-100 words | 113 | 1.1% |
+| Over 100 words | 321 | 3.2% |
 
-The 6-20 word range covers **94.0%** of all citations. The 18-word ceiling is real and consistent across all 25 categories. Whether this is a tokenizer limit, a display constraint, or a deliberate scoring decision, the practical implication is the same: **if your key claim is longer than 18 words, it does not get cited.**
-
-**What this means for SEO:** Long, compound sentences with multiple clauses are dead weight for AI citations. Every key fact in your content should fit in one short sentence. Use a comma to split, not a semicolon to combine.
+**What this means for SEO:** Gemini points to short stretches of text, often a heading plus the text below it. Give each question on your page a self-contained answer of a few sentences. Clear sentences still help the reader, but this data does not support a word limit per sentence.
 
 ### Finding 4: Top 15 Domains Concentrate Citations
 
 ![Top domains](../reports/v2/04_top_domains.png)
 
-The top 20 domains account for roughly 28% of all 153,425 citations. The long tail is enormous (41,370 unique domains in total). Top 15:
+The top 20 domains account for roughly 23% of all 153,425 citations. The long tail is enormous (41,370 unique domains in total). Top 15:
 
 | Rank | Domain | Citations | Queries | Platforms |
 |---|---|---|---|---|
@@ -323,11 +278,11 @@ The top 20 domains account for roughly 28% of all 153,425 citations. The long ta
 | 14 | forbes.com | 618 | 344 | 5 |
 | 15 | healthline.com | 582 | 302 | 5 |
 
-**YouTube** is the single most-cited domain (9,868 citations, 69% of queries). **Reddit** is second (6,595, 45% of queries). Together they account for 10.7% of the entire dataset. The shape of this list is a story by itself: video and community content beat every individual editorial publisher by a wide margin.
+**YouTube** is the single most-cited domain (9,868 citations, 69% of queries). **[Reddit](https://organikpi.com/blog/distribution/reddit-seo-ai-citations/)** is second (6,595, 45% of queries). Together they account for 10.7% of the entire dataset. The shape of this list is a story by itself: video and community content beat every individual editorial publisher by a wide margin.
 
 PMC (PubMed Central), Wikipedia, Mayo Clinic, and Cleveland Clinic round out the medical/encyclopedia tier. Medium and LinkedIn show up because both index-friendly publishing platforms keep getting promoted by AI assistants. Facebook and Instagram appear because brand pages and product pages on those domains rank for product and how-to queries.
 
-**What this means for SEO:** If your strategy ignores YouTube and Reddit, you are skipping the two largest citation surfaces in the AI search world. Topical authority on a domain matters more than any single page. Get cited on PMC or Wikipedia and you ride that authority across queries.
+**What this means for SEO:** If your strategy ignores YouTube and Reddit, you are skipping the two largest citation surfaces in the AI search world. [Topical authority](https://organikpi.com/blog/seo-strategy/topical-authority-vs-domain-authority-ai-search/) on a domain matters more than any single page. Get cited on PMC or Wikipedia and you ride that authority across queries.
 
 ### Finding 5: AI Mode and Gemini Cite Almost Different Webs
 
@@ -366,7 +321,7 @@ A few things stand out.
 
 - **Gemini has the highest URL-level overlap** with the organic top-10 (41.14%). Gemini still pulls heavily from results that already rank.
 - **Perplexity has the highest domain-level overlap** (50.25%). Perplexity behaves most like a traditional search-based system at the domain level.
-- **Copilot has the lowest mean rank when found** (3.07). When Copilot cites a page that does rank organically, it is almost always in the top three. Copilot loves the top of the SERP.
+- **Copilot has the lowest mean rank when found** (3.07). When Copilot cites a page that does rank organically, that page is in the top three 68% of the time.
 - **ChatGPT is the most independent of organic rankings**. Only 4.19% of ChatGPT URL citations rank in the organic top-10. 95.8% of its citations come from elsewhere.
 - **AI Mode dropped on URL overlap** since the March 2026 study (was 25.1%, now 22.5%) but its domain overlap held steady at ~40%. AI Mode is still pulling from authoritative domains, just from different pages on those domains.
 
@@ -377,35 +332,29 @@ A few things stand out.
 - For ChatGPT, brand mentions and authority signals matter more than your own ranking.
 - 76.95% of all cited URLs do not appear in the organic top-10. The "rank for it" playbook covers less than a quarter of cases.
 
-### Finding 7: Readability Is Bimodal
+### Finding 7: Cited Passages Lean Difficult
 
-![Readability bimodal](../reports/v2/07_readability_bimodal.png)
+![Bar chart of Flesch Reading Ease for cited passages. 30.4% score under 30, 33.4% score 30 to 49, and the share falls steadily above 50.](../reports/v2/07_readability.png)
 
-We scored 11,215 cited sentences with Flesch Reading Ease. The distribution is not a bell curve. It is two peaks with a dead middle.
+We scored the 10,033 passages of 20 words or more with Flesch Reading Ease. The median is **43**, which counts as difficult. There is one peak, at 30 to 49, and the share falls with every easier band above it.
 
-| Flesch Reading Ease band | Sentences | Share |
+| Flesch Reading Ease band | Passages | Share |
 |---|---|---|
-| Very Confusing (under 30) | 2,302 | 20.5% |
-| Difficult (30-49) | 2,747 | 24.5% |
-| Fairly Difficult (50-59) | 293 | **2.6%** |
-| Standard (60-69) | 1,464 | 13.1% |
-| Fairly Easy (70-79) | 489 | 4.4% |
-| Easy (80-89) | 1,351 | 12.0% |
-| Very Easy (90-100) | 2,569 | 22.9% |
+| Very confusing (under 30) | 3,054 | 30.4% |
+| Difficult (30-49) | 3,355 | 33.4% |
+| Fairly difficult (50-59) | 1,712 | 17.1% |
+| Standard (60-69) | 1,161 | 11.6% |
+| Fairly easy (70-79) | 551 | 5.5% |
+| Easy (80-89) | 174 | 1.7% |
+| Very easy (90 or more) | 26 | 0.3% |
 
-Median Flesch Reading Ease is 66.4 (Standard). Mean is 53.82. Standard deviation is 49.44.
+**What this means for SEO:** Gemini cites plenty of dense text. In a paired comparison, uncited passages from the same pages scored 49 and cited ones 46, so this is no reason to write harder. Use the plainest wording the topic allows.
 
-The grade level distribution tells the same story. Elementary (4th grade or lower) is the largest bucket at 39.1% (4,386 sentences). College+ is the second at 20.4% (2,286 sentences). The middle bands (Senior High, Junior High) total only 12.9%.
-
-**What this means for SEO:** Google does not have one readability target. It cites both the simple ("Vitamin D helps your body absorb calcium") and the technical ("Immunoglobulin G antibodies undergo Fc-mediated effector functions"). What it almost never cites is the muddled middle: corporate jargon, hedged language, fairly difficult prose that is neither plain nor properly technical.
-
-Match your readability to the query intent. For a "what is X" query, write at a 6th-grade level. For "mechanism of action of X", write at a college level. Anything in between is a citation dead zone.
-
-### Finding 8: Freshness Has Tilted Toward 2025-2026
+### Finding 8: Most Dated Pages Gemini Cites Are From 2025-2026
 
 ![Freshness year](../reports/v2/08_freshness_year.png)
 
-We pulled publication and modified dates for 6,970 unique source URLs. 4,718 had at least one extractable date (67.7%). 4,102 had a valid published-before-snapshot date that we could use for age calculations.
+We pulled publication and modified dates for the 6,970 unique pages behind the Gemini fragments, so this finding covers Gemini only. 4,718 had at least one extractable date (67.7%). 4,102 had a valid published-before-snapshot date that we could use for age calculations.
 
 | Metric | Value |
 |---|---|
@@ -430,11 +379,11 @@ Year-of-publication distribution (top years):
 | 2020 | 100 | 2.4% |
 | 1998-2019 | 393 | 9.6% |
 
-**61.9% of dated cited pages were published in 2025 or 2026.** That is a meaningful tilt toward recent content compared to the March 2026 study, where median age was 2.2 years. The median dropped from 819 days to 298 days. Either AI Mode is favoring fresher content more aggressively now, or the web has shifted under it (publishers updating dates more often, more content created in 2025-2026).
+**61.9% of these pages are from 2025 or 2026.** In the March 2026 study, the median dated page Gemini cited was 458 days old, but that rests on 152 pages and a different query set. Treat the drop as a hint, not a trend.
 
 But the long tail is still alive: 393 cited pages were published between 1998 and 2019. Authoritative older content still gets cited, especially for medical, scientific, and historical queries.
 
-**What this means for SEO:** Recent matters more than it did a year ago. Pages published or meaningfully updated in 2025-2026 have an edge. But "recent" is not a hard requirement. A solid 2021 page on a fundamental topic still gets cited if the structure and authority are right.
+**What this means for SEO:** [Recent](https://organikpi.com/blog/content-strategy/content-freshness-recency-bias/) pages make up most of what Gemini cited here. We did not compare cited pages with uncited ones, so this does not show an edge for new pages. "Recent" is not a hard requirement. A solid 2021 page on a fundamental topic still gets cited if the structure and authority are right.
 
 ### Finding 9: Each Platform Has Its Own Personality
 
@@ -461,32 +410,32 @@ The averages hide huge per-platform differences. The same content strategy will 
 
 **URL top-10 overlap: 22.5% | Domain top-10 overlap: 39.5% | Mean rank when found: 4.43 | Fragment coverage: 0.0%**
 
-AI Mode is now the largest source of AI citations in our dataset (57.6% of total) but no longer the source of sentence-level data. The fragment trick is dead. What you can still do:
+[AI Mode](https://organikpi.com/blog/seo-strategy/google-ai-mode-optimization-playbook/) is now the largest source of AI citations in our dataset (57.6% of total) but no longer the source of passage-level data. The fragment trick is dead. What you can still do:
 
-- **Front-load important claims.** Mean cited position is 0.3704 across the matched Gemini sample. AI Mode's underlying retrieval likely behaves similarly. Top three paragraphs are your citation zone.
+- **Front-load important claims.** Mean cited position is 0.3704 across the matched Gemini sample. AI Mode's underlying retrieval likely behaves similarly. Aim for the top half of the page.
 - **Build domain authority across many pages.** AI Mode cites 29,795 unique domains. Domain-level trust is the bigger lever than any single ranking.
 - **Do not rely on organic rank alone.** 77.5% of AI Mode citations are not in the organic top-10. Brand presence and topical authority matter at least as much.
-- **Stop scraping AI Mode for the cited sentence.** It is gone. Use Gemini for that.
+- **Stop scraping AI Mode for the cited passage.** It is gone. Use Gemini for that.
 
 ### Gemini (n = 13,487 citations)
 
 **URL top-10 overlap: 41.1% | Domain top-10 overlap: 21.4% | Mean rank when found: 4.06 | Fragment coverage: 84.1%**
 
-Gemini is now the only platform that exposes which sentence got pulled. That makes it the new target for sentence-level optimization. Plus its URL-level SERP overlap (41.1%) is the highest of the six platforms.
+Gemini is now the only platform that exposes which passage got pulled. That makes it the place to study cited passages. Plus its URL-level SERP overlap (41.1%) is the highest of the six platforms.
 
-- **Sentence structure matters more here than anywhere else.** 6-15 word declarative sentences at the top of the page. Same advice as 2025 AI Mode, now applies to Gemini.
+- **Answer in one self-contained paragraph.** The median cited passage is 43 words, and three quarters start in the top half of the page.
 - **Rank well organically.** 41.1% of Gemini citations match URLs in the organic top-10. That is high enough that classical SEO directly drives Gemini visibility.
 - **Smaller domain pool to break into.** Gemini cited 5,143 unique domains, vs AI Mode's 29,795. Harder to crack but more stable once in.
-- **Update content regularly.** Gemini's freshness preference is moderate but consistent.
-- **Monitor your `#:~:text=` fragments here.** This is the only window left into Google's chunking pipeline.
+- **Keep important pages up to date.** 61.9% of the dated pages Gemini cited are from 2025 or 2026.
+- **Monitor your `#:~:text=` fragments here.** Gemini is the only one of the six platforms that still shows the cited passage.
 
 ### Perplexity (n = 8,562 citations)
 
 **URL top-10 overlap: 39.4% | Domain top-10 overlap: 50.3% | Mean rank when found: 4.18 | Fragment coverage: 0%**
 
-Perplexity has the highest domain-level overlap of any platform. It behaves most like a traditional search engine.
+[Perplexity](https://organikpi.com/blog/geo-ai-search/perplexity-citation-strategy/) has the highest domain-level overlap of any platform. It behaves most like a traditional search engine.
 
-- **Rank organically.** This is the primary lever for Perplexity. Top 5 organic positions translate directly into citation probability.
+- **Rank organically.** This is the primary lever for Perplexity. 39.4% of the pages it cited ranked in the organic top 10 for the same query.
 - **Freshness matters.** Ahrefs has previously found Perplexity cites content ~250 days fresher than organic results.
 - **Domain authority and backlink profile** carry more weight here than for ChatGPT or Gemini.
 
@@ -494,7 +443,7 @@ Perplexity has the highest domain-level overlap of any platform. It behaves most
 
 **URL top-10 overlap: 23.7% | Domain top-10 overlap: 34.9% | Mean rank when found: 3.07 | Fragment coverage: 0%**
 
-Copilot has the lowest mean rank when found of any platform: 3.07. When Copilot does cite a page that ranks organically, it is almost always in positions 1-3.
+[Copilot](https://organikpi.com/blog/geo-ai-search/microsoft-copilot-b2b-content-optimization/) has the lowest mean rank when found of any platform: 3.07. When Copilot does cite a page that ranks in the top 10, it is in positions 1-3 68% of the time.
 
 - **Position 1-3 is gold for Copilot.** Rank #1 is dramatically more valuable than rank #5 here.
 - **Bing SEO matters.** Copilot runs on Bing's index. Structured data, fast page load, and Bing-specific crawlability pay off.
@@ -504,7 +453,7 @@ Copilot has the lowest mean rank when found of any platform: 3.07. When Copilot 
 
 **URL top-10 overlap: 14.1% | Domain top-10 overlap: 30.4% | Mean rank when found: 4.41 | Fragment coverage: 0%**
 
-Grok returns the most citations per query (35.79). 20% of the entire dataset is Grok. It cares about domain authority broadly, not specific page rankings.
+[Grok](https://organikpi.com/blog/geo-ai-search/grok-xai-seo-guide/) returns the most citations per query (35.79). 20% of the entire dataset is Grok. It cares about domain authority broadly, not specific page rankings.
 
 - **Topical authority across a domain matters more than any single URL.** If your domain is the authority in a space, Grok will cite multiple pages from your site even if none individually rank in the top 10.
 - **Breadth of coverage.** Grok rewards sites that cover many angles of a topic.
@@ -514,7 +463,7 @@ Grok returns the most citations per query (35.79). 20% of the entire dataset is 
 
 **URL top-10 overlap: 4.2% | Domain top-10 overlap: 21.1% | Mean rank when found: 4.14 | Fragment coverage: 0%**
 
-ChatGPT is the most independent of organic rankings of any platform we studied. 95.8% of its cited URLs are not in the organic top-10. Traditional SEO has the weakest carry-over here.
+[ChatGPT](https://organikpi.com/blog/geo-ai-search/how-to-rank-in-chatgpt-search/) is the most independent of organic rankings of any platform we studied. 95.8% of its cited URLs are not in the organic top-10. Traditional SEO has the weakest carry-over here.
 
 - **Brand presence beyond Google.** ChatGPT pulls from pages Google may not heavily surface: Wikipedia, GitHub, academic repositories, big publications, documentation.
 - **Unlinked brand mentions.** Per Ahrefs, branded web mentions correlate far more with AI visibility than backlinks. ChatGPT is where this matters most.
@@ -539,16 +488,16 @@ Across all platforms, the steep drop in citation frequency by organic rank shows
 | #9 | 1,732 |
 | #10 | 654 |
 
-Moving from rank #10 to rank #1 is roughly a **9.3x improvement** in citation probability across the platforms that integrate SERP data. Top three positions (16,023 citations) capture more than positions 4-10 combined (19,337). The first page of Google still pulls a disproportionate share of AI citations, even on platforms that are mostly independent of rankings.
+Moving from rank #10 to rank #1 is roughly a **9.3x improvement** in citation probability across the platforms that integrate SERP data. The top three positions (16,023 citations) hold 45% of the top-10 total. Positions 4-10 share the other 19,337. The first page of Google still pulls a disproportionate share of AI citations, even on platforms that are mostly independent of rankings.
 
 ---
 
 ## Want to Run This Yourself?
 
-```bash
+```
 # 1. Clone and install
-git clone https://github.com/danishashko/grounding-citation-analysis
-cd grounding-citation-analysis
+git clone https://github.com/danishashko/ai-citation-patterns
+cd ai-citation-patterns
 pip install -r requirements.txt
 
 # 2. Add your Bright Data API key
@@ -576,15 +525,14 @@ python scripts/09_generate_v2_charts.py
 
 ### What Changed Between March 2026 and May 2026
 
-Three big shifts.
+Two big shifts.
 
-1. **AI Mode dropped text fragments**. From 70.9% coverage to 0%. Either an intentional UX change or a backend renderer change. We do not know the internal reason. We know the external effect: the sentence-level breadcrumb is gone.
+1. **AI Mode dropped text fragments**. From 70.9% coverage to 0%. Either an intentional UX change or a backend renderer change. We do not know the internal reason. We know the external effect: the passage-level breadcrumb is gone.
 2. **Gemini doubled down on fragments**. From 51.8% to 84.1%. Google clearly sees value in the fragment mechanism for Gemini's surface, just not for AI Mode anymore.
-3. **Freshness preference tightened**. Median cited age dropped from 2.2 years to 298 days. Some of this is the web aging into newer content. Some is likely a real shift in retrieval behavior toward fresher pages.
 
 ### The SERP vs API Problem (Still True)
 
-Every prior study that used the Gemini developer API has a validity problem. Surfer SEO documented it explicitly: API responses differ from what real users see. This study uses Bright Data's scrapers, which hit the actual user-facing surfaces of all six platforms via residential proxies. Not API approximations. The real thing.
+Every prior study that used the Gemini developer API has a validity problem. Surfer SEO documented it explicitly: API responses differ from what real users see. This study uses Bright Data's scrapers, which hit the actual user-facing surfaces of all six platforms via residential proxies, not developer API approximations.
 
 ### On Google Saying "GEO and AEO Are Still SEO"
 
@@ -606,7 +554,7 @@ So Google's statement is accurate for Google AI Mode and Gemini. It does not ext
 
 **On chunking specifically**: Google says you do not need to chunk content for its systems. That may be true for its own products. But Dan Petrovic at DEJAN AI published research in December 2025 analyzing 7,060 queries and 2,275 tokenized pages to measure exactly how Google's AI selects content for grounding. His key finding: each AI answer operates on a fixed budget of approximately 2,000 words per query, distributed across sources by rank. The #1 source gets a median of 531 words (28% of the total budget). By rank #5 that drops to 266 words. And coverage falls off sharply as page size increases: pages under 1,000 words get 61% of their content selected; pages over 3,000 words get only 13%.
 
-That is not chunking in the sense of "add headers and bullet points for AI systems." But it is a strong signal that density and brevity matter more than length, and that Google's retrieval pipeline is extracting passages, not full pages. The practical advice from Petrovic's work overlaps heavily with what this dataset shows: short declarative sentences, front-loaded claims, high propositional density. Google's own systems reward the same content patterns whether you frame it as "chunking" or not.
+That is not chunking in the sense of "add headers and bullet points for AI systems." But it is a strong signal that density and brevity matter more than length, and that Google's retrieval pipeline is extracting passages, not full pages. The practical advice from Petrovic's work overlaps with what this dataset shows. Gemini points to short passages, most of them in the top half of the page.
 
 The distinction that matters: you should not restructure your content specifically for AI systems as a separate task from writing clear, structured content. If you write with clarity and density, both Google's AI Mode and the non-Google platforms benefit. The difference is that for non-Google platforms, content structure and brand presence outside of Google rankings carry more independent weight.
 
@@ -616,25 +564,26 @@ The distinction that matters: you should not restructure your content specifical
 2. **US-only.** Citation behavior likely varies by country and language.
 3. **Point-in-time snapshot.** AI grounding behavior changes constantly. The March 2026 to May 2026 comparison is the clearest evidence of that. Two months apart and the AI Mode fragment behavior fully flipped.
 4. **Scraper blocks.** Some source pages block scrapers. Those rows are excluded.
-5. **Fragment coverage on AI Mode is now zero.** No sentence-level data possible from AI Mode in this dataset.
-6. **Positional sample is from Gemini only.** 9,968 matched citations. AI Mode positional behavior is inferred to be similar but not directly measured here.
-7. **Partial freshness data.** Pub dates extractable for 67.7% of cited URLs. Finding 8 is based on 4,102 dated pages.
-8. **No DR or backlink correlation.** That is the obvious next study.
-9. **No semantic similarity scoring.** Same.
+5. **Fragment coverage on AI Mode is now zero.** No passage-level data possible from AI Mode in this dataset.
+6. **No comparison group for position or length.** Findings 2 and 3 describe what Gemini cited. They do not show what it passed over.
+7. **Positional sample is from Gemini only.** 9,968 matched citations. AI Mode positional behavior is inferred to be similar but not directly measured here.
+8. **Partial freshness data.** Dates were extractable for 67.7% of the pages Gemini cited. Finding 8 is based on 4,102 dated pages and says nothing about the other platforms.
+9. **No DR or backlink correlation.** That is the obvious next study.
+10. **No semantic similarity scoring.** Same.
 
 ### What We Did Not Cover (Yet)
 
-1. **AI Mode positional behavior post-fragment-removal.** Without fragments, we cannot directly measure where the cited sentence sits on the page. Workaround: scrape the page, run a similarity search between the answer text and the page text, infer the position. That is the next study.
+1. **AI Mode positional behavior post-fragment-removal.** Without fragments, we cannot directly measure where the cited passage sits on the page. Workaround: scrape the page, run a similarity search between the answer text and the page text, infer the position. That is the next study.
 2. **Domain authority and brand presence.** YouTube, Reddit, Wikipedia at the top of the citation list scream authority signals. Joining citations.csv with Ahrefs DR data would untangle "cited because well-written" from "cited because high DR."
-3. **Query-to-sentence semantic similarity.** Position in the document is one signal. Semantic match to the query is another. Computing query-sentence cosine similarity with embeddings is the natural next step.
+3. **Query-to-passage semantic similarity.** Position in the document is one signal. Semantic match to the query is another. Computing query-passage cosine similarity with embeddings is the natural next step.
 
 ### Implications for Content Strategy
 
 1. **Stop relying on the AI Mode fragment trick.** It is dead.
-2. **Use Gemini fragments for sentence-level monitoring.** Run a regular crawl on Gemini citations for your priority queries. Decode the `#:~:text=` fragments to see exactly which sentences Google is pulling from your competitors.
-3. **Front-load your most important claims.** Top three to four paragraphs is your citation zone.
-4. **Write atomic facts.** 6-15 words per claim. One claim per sentence. Cap at 18 words.
-5. **Match readability to query type.** Plain language for plain queries. Technical for technical. Avoid the muddled middle.
+2. **Use Gemini fragments for passage-level monitoring.** Run a regular crawl on Gemini citations for your priority queries. Decode the `#:~:text=` fragments to see which passages Google is pulling from your competitors.
+3. **Front-load your most important claims.** Aim for the top half of the page.
+4. **Write self-contained paragraphs.** A few sentences that answer one question and make sense alone.
+5. **Write for the reader, not a readability score.** Use the plainest wording the topic allows.
 6. **Build domain-level authority.** YouTube and Reddit citations show that platform authority transfers across queries.
 7. **Treat AI Mode and Gemini as separate platforms.** They are.
 8. **For ChatGPT, invest in brand presence beyond your website.** Wikipedia, GitHub, big publications.
@@ -645,9 +594,9 @@ The distinction that matters: you should not restructure your content specifical
 
 ## Conclusion
 
-The biggest signal in this dataset is what changed, not what stayed the same. Google killed text fragments in AI Mode at some point between March 2026 and May 2026. The breadcrumb that let SEOs reverse-engineer Google's chunking logic is gone from AI Mode. Gemini still ships them, and at higher coverage than before, so the technique survives on a different surface.
+The biggest signal in this dataset is what changed, not what stayed the same. Google killed text fragments in AI Mode at some point between March 2026 and May 2026. The breadcrumb that showed SEOs which passage was cited is gone from AI Mode. Gemini still ships them, and at higher coverage than before, so the technique survives on a different surface.
 
-Everything else in the playbook stayed roughly the same. Top-of-page wins. Short sentences win. Structure wins. Authority wins. Different platforms behave differently and you cannot win all six with one strategy.
+Everything else in the playbook stayed roughly the same. Different platforms behave differently and you cannot win all six with one strategy.
 
 The full pipeline is published. Run it yourself. Add categories. Test in other countries. Extend the query set. Everything is reproducible and auditable.
 
@@ -664,35 +613,32 @@ The full pipeline is published. Run it yourself. Add categories. Test in other c
 |  WHAT CHANGED                                                         |
 |  - AI Mode fragment coverage: 70.9% (Mar 2026) -> 0.0% (May 2026)     |
 |  - Gemini fragment coverage: 51.8% -> 84.1%                           |
-|  - Use Gemini for sentence-level monitoring, not AI Mode              |
+|  - Use Gemini for passage-level monitoring, not AI Mode               |
 |                                                                       |
-|  SENTENCE STRUCTURE (Gemini fragment data)                            |
-|  - 6-15 words per key claim (94% of all citations)                    |
-|  - One fact per sentence, no compound clauses                         |
-|  - Declarative tone, no questions, no hedging                         |
-|  - Match readability to query intent (Flesch under 30 or above 80,    |
-|    skip the muddled middle at Flesch 50-59 which got only 2.6%)       |
-|  - Hard ceiling: nothing over 18 words was cited                      |
+|  PASSAGE STRUCTURE (Gemini fragment data)                             |
+|  - Median cited passage: 43 words, middle half 37 to 49               |
+|  - About 7 in 10 cited passages hold two or more full sentences       |
+|  - Make each paragraph stand on its own and answer one question       |
+|  - Median Flesch score 43. Describes cited text, not a target         |
 |                                                                       |
 |  PAGE STRUCTURE                                                       |
-|  - Most important claims in first 3 paragraphs (mean cite pos 37%)    |
+|  - Most important claims in the top half (mean cite position 37%)     |
 |  - Use h2 / h3 headings to signal topic sections                      |
 |  - Add structured lists or tables for enumerations                    |
 |  - Lead with the answer, then provide context                         |
 |                                                                       |
 |  PER-PLATFORM PRIORITIES                                              |
 |  - AI Mode: domain authority, top-of-page placement                   |
-|  - Gemini: classical SEO + sentence structure (rank well + write well)|
+|  - Gemini: classical SEO + self-contained paragraphs                  |
 |  - Perplexity: rank in organic top-10 (50.3% domain overlap)          |
 |  - Copilot: rank #1-3 specifically (mean rank when found = 3.07)      |
 |  - Grok: topical breadth across many pages on one domain              |
 |  - ChatGPT: brand mentions on Wikipedia and high-authority publishers |
 |                                                                       |
-|  FRESHNESS                                                            |
-|  - Median cited page is 298 days old                                  |
-|  - 61.9% of dated cited pages are from 2025-2026                      |
+|  FRESHNESS (Gemini only)                                              |
+|  - Median dated page is 298 days old                                  |
+|  - 61.9% of dated pages are from 2025-2026                            |
 |  - But evergreen content from 2018-2022 still gets cited              |
-|  - ChatGPT and Perplexity prefer fresher than AI Mode                 |
 |                                                                       |
 |  MONITORING                                                           |
 |  - Pull Gemini citations for your priority queries                    |
@@ -700,7 +646,7 @@ The full pipeline is published. Run it yourself. Add categories. Test in other c
 |  - Track per-platform citation counts, not aggregate                  |
 |  - Update any AI Mode fragment scraper: it returns empty now          |
 |                                                                       |
-|  DECODE A GEMINI CITATION SENTENCE:                                   |
+|  DECODE A GEMINI FRAGMENT:                                            |
 |  python -c "from urllib.parse import unquote;                         |
 |             print(unquote('Sentence%20goes%20here'))"                 |
 |                                                                       |
@@ -717,7 +663,7 @@ The full pipeline is published. Run it yourself. Add categories. Test in other c
 2. Ahrefs (2025). *Only 12% of AI Cited URLs Rank in Google's Top 10.* https://ahrefs.com/blog/ai-search-overlap/
 3. Ahrefs (2025). *90+ AI SEO Statistics, 17 Million Citations Across 7 Platforms.* https://ahrefs.com/blog/ai-seo-statistics/
 4. Ahrefs (2025). *AI Assistants Prefer to Cite "Fresher" Content (17M Citations Analyzed).* https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/
-5. Ahrefs (2025). *AI Overview Brand Visibility Factors (75K Brands).* https://ahrefs.com/blog/ai-overview-brand-correlation/
+5. Ahrefs (2025). *AI Overview [Brand Visibility](https://organikpi.com/blog/seo-strategy/diy-ai-brand-visibility-audit/) Factors (75K Brands).* https://ahrefs.com/blog/ai-overview-brand-correlation/
 6. Surfer SEO (2025). *AI Citation Report 2025: 36M AI Overviews, 46M Citations.* https://surferseo.com/blog/ai-citation-report/
 7. Seer Interactive (2025). *Initial Research: Gemini 3 Query Fan-Outs.* https://www.seerinteractive.com/insights/gemini-3-query-fan-outs-research
 

@@ -7,20 +7,20 @@
 
 This repo contains the dataset, analysis scripts, and findings from a large-scale study of how AI search platforms select and cite web content.
 
-**Read the full article:** [How AI Search Platforms Cite the Web — May 2026 Edition](https://hackmd.io/@A09fyOMpSD2VYIJodmXHqQ/SyKkHeLJfl)
+**Read the full article:** [Google Killed Text Fragments in AI Mode. Here Is What 153,425 Citations Say to Do About It](https://organikpi.com/blog/seo-strategy/ai-mode-text-fragments-dead-153425-citations/)
 
 ---
 
 ## What This Study Covers
 
-We ran 5,000 queries across six AI platforms and recorded every cited URL, decoding the exact cited sentence whenever the platform exposed a `#:~:text=` text fragment. Key findings:
+We ran 5,000 queries across six AI platforms and recorded every cited URL, decoding the `#:~:text=` text fragment whenever the platform exposed one. Most fragments hold the first and last few words of the cited passage, so passage length is measured on the source page. Key findings:
 
 - **Google AI Mode** dropped text fragment exposure entirely (was 70.9% in March 2026, now 0%).
-- **Gemini** expanded fragment coverage to 84.1% — the only remaining window into Google's sentence-level chunking logic.
+- **Gemini** expanded fragment coverage to 84.1% — the only one of the six platforms that still shows which passage it cited.
 - **ChatGPT cited URLs overlap Google top-10 at just 4.2%.** Classical SEO does not transfer to ChatGPT.
-- **Median cited sentence: 10 words.** Nothing longer than 18 words was cited in the Gemini fragment sample.
-- **Cited sentences cluster in the top 37% of the page.** Front-loaded claims win.
-- **Freshness collapsed**: median cited content age dropped from 2.2 years (March 2026) to 298 days.
+- **Median cited passage: 43 words.** The middle half runs 37 to 49 words, and about seven in ten passages hold two or more full sentences (10,179 Gemini passages).
+- **Cited passages lean toward the top.** They start 37% down the page on average, and 74.9% start in the first half.
+- **The median dated page Gemini cites is 298 days old**, and 38% of its dated pages are from 2024 or earlier.
 
 ---
 
@@ -52,9 +52,10 @@ data/
     domain_frequency.csv
     citation_vs_serp_rank.csv
     positional_distribution.csv
-    readability_per_sentence.csv
-    readability_stats.json
-    sentence_length_stats.csv
+    passage_lengths.csv        # Length, position and readability of each cited passage
+    readability_per_sentence.csv  # Scores of the fragment markers, not the passages
+    readability_stats.json        # Same
+    sentence_length_stats.csv     # Word counts of the fragment markers, not the passages
     freshness_dates.csv
     freshness_stats.json
     platform_overlap.csv
@@ -65,13 +66,14 @@ scripts/
   01_collect_ai_mode.py    # Collect AI Mode citations via Bright Data scraper
   02_collect_gemini.py     # Collect Gemini citations + text fragments
   02b_collect_serp.py      # Collect organic SERP top-10 for each query
-  03_parse_text_fragments.py  # Decode #:~:text= fragments to cited sentences
+  03_parse_text_fragments.py  # Decode #:~:text= fragments
   04_scrape_source_pages.py   # Scrape source pages for positional analysis
   05_analyze_patterns.py      # Core statistical analysis
   06_generate_charts.py       # Initial chart generation
-  07_readability_analysis.py  # Flesch-Kincaid readability per sentence
+  07_readability_analysis.py  # Readability of the fragment markers
   08_freshness_analysis.py    # Content age analysis
   09_generate_v2_charts.py    # Final publication charts (reports/v2/)
+  10_measure_passages.py      # Find each cited passage on its source page and measure it
 notebooks/
   01_methodology.ipynb     # Study design and methodology walkthrough
   02_findings.ipynb        # Interactive findings exploration
@@ -118,8 +120,11 @@ python scripts/01_collect_ai_mode.py --limit 50
 | `platform` | ai_mode / gemini / chatgpt / perplexity / copilot / grok |
 | `url` | Cited URL |
 | `domain` | Extracted domain |
-| `fragment` | Raw `#:~:text=` fragment (Gemini only, May 2026) |
-| `cited_text` | Decoded cited sentence (where fragment available) |
+| `fragment_raw` | Raw `#:~:text=` fragment (Gemini only, May 2026) |
+| `cited_sentence` | Start marker: the first few words of the cited passage |
+| `text_end` | End marker: the last few words of the passage |
+| `cited_passage` | Both markers together. The full passage is the text between them on the source page |
+| `cited_sentence_word_count` | Words in the two markers. This is not the length of the passage, see `passage_lengths.csv` |
 | `answer_id` | Foreign key to answers.csv |
 
 ### `serp.csv`
